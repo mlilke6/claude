@@ -1,11 +1,23 @@
-# Stromtrainer Physik 9
+# Lern-Apps Klasse 9 (Realschule Baden-Württemberg)
 
-Lern- und Übungsapp zur Elektrizitätslehre (Physik Klasse 9, Realschule Baden-Württemberg).
-Eine einzige Datei: `stromtrainer/index.html` – im Handy-Browser öffnen, fertig.
+Jede App ist eine einzige Datei `index.html` – im Handy-Browser öffnen, fertig.
+Der Fortschritt wird im Browser (localStorage) gespeichert.
 
+## Stromtrainer Physik 9 – `stromtrainer/index.html`
+
+Lern- und Übungsapp zur Elektrizitätslehre.
 Themen: Stromkreis & Grundlagen, Schaltzeichen, Größen & Einheiten, Messen, Ohmsches Gesetz,
 Reihen- und Parallelschaltung, Leistung & Energie (Kosten), Leiterwiderstand, Sicherheit im Haushalt,
 Schaltungen knobeln (interaktive Schaltpläne).
 
-Modi: Themen-Übung mit Sternen, Blitzrunde (60 s), Probetest mit Note, Schwächen üben, Statistik, Spickzettel.
-Fortschritt wird im Browser (localStorage) gespeichert.
+## Säuretrainer Chemie 9 – `saeuretrainer/index.html`
+
+Lern- und Übungsapp zum Thema Säuren (Chemie-Klassenarbeit).
+Themen: Eigenschaften & Leitfähigkeit, Reaktionen mit Kalk & unedlen Metallen, Indikatoren
+(Universalindikator, Rotkraut), Stärke & pH-Wert, Kohlensäure, schweflige Säure & Schwefelsäure,
+Salzsäure, Herstellung von Säuren, Säuren bilden Ionen, Säure-Formeln & Säurereste, saurer Regen.
+Mit interaktivem Becherglas (Säure/Lauge zutropfen, Indikatorfarbe ändert sich).
+
+## Modi (beide Apps)
+
+Themen-Übung mit Sternen, Blitzrunde (60 s), Probetest mit Note, Schwächen üben, Statistik, Spickzettel.

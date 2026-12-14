@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Säuretrainer Chemie 9</title>
+<meta name="claude:search" content="Lern- und Übungsapp zum Thema Säuren für Chemie Klasse 9: Eigenschaften von Säuren, Reaktionen mit Kalk und unedlen Metallen, Leitfähigkeit, Indikatoren, pH-Wert, Kohlensäure, Schwefelsäure, Salzsäure, Ionen, Formeln und saurer Regen. Man liest kurze Merkkarten, löst Quizfragen und Formelaufgaben, mischt im Becherglas Säure und Lauge mit Universalindikator oder Rotkraut-Saft, sammelt Punkte, Sterne und Ränge und macht einen Probetest mit Note. Violettes Labor-Design, für das Handy gemacht, ähnlich einer Quiz- oder Karteikarten-App.">
+<meta name="theme-color" content="#4a2391">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for a 15-year-old: bright, quick, game-like but clear
+   IDEA a lab bench: violet band like red-cabbage juice, a beaker whose indicator colour you change drop by drop
+   COLOUR violet band, white ground, acid yellow accent, indicator colours as the only rainbow, green/red right/wrong
+   TYPE Lexend 800 titles and numbers, Lexend 400 text
+   LAYOUT phone first: sticky score bar, one column, big tap targets, action buttons in thumb reach */
+:root{--bg:#fff;--ink:#16121f;--mut:#5d5870;--card:#f3f0fa;--line:#dcd5ec;--blue:#5b2fb8;--band:#4a2391;--yel:#ffd23f;--ok:#0f7f45;--okbg:#e2f5e9;--bad:#c92532;--badbg:#fde7e9;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#120e1c;--ink:#efecf7;--mut:#a59fba;--card:#1e1830;--line:#342b4f;--blue:#bba3ff;--band:#2e1762;--ok:#4cd98b;--okbg:#10331f;--bad:#ff7a83;--badbg:#3b1820;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#120e1c;--ink:#efecf7;--mut:#a59fba;--card:#1e1830;--line:#342b4f;--blue:#bba3ff;--band:#2e1762;--ok:#4cd98b;--okbg:#10331f;--bad:#ff7a83;--badbg:#3b1820;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+sub,sup{font-size:.68em;line-height:0}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,7vw,48px);font-weight:800}
+h2{font-size:24px;font-weight:800;margin:28px 0 12px}
+h3{font-size:18px;font-weight:600}
+p{margin:.5em 0}
+.top{position:sticky;top:0;z-index:9;background:var(--band);color:#fff;display:flex;align-items:center;gap:10px;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid rgba(255,255,255,.15)}
+.brand{background:none;border:0;padding:6px 0;font-weight:800;font-size:18px;color:#fff;display:flex;align-items:center;gap:8px;min-height:44px}
+.brand svg{width:28px;height:28px}
+.tstat{margin-left:auto;text-align:right;font-size:13px;line-height:1.25}
+.tstat b{font-size:18px;font-weight:800;display:block;font-variant-numeric:tabular-nums}
+.band{background:var(--band);color:#fff;padding:20px max(16px,env(safe-area-inset-right)) 26px max(16px,env(safe-area-inset-left))}
+.bin{max-width:980px;margin:0 auto;display:grid;gap:16px 32px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){.bin{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}}
+.band p{color:#e7defa}
+.rank{margin-top:16px;background:rgba(255,255,255,.1);border-radius:16px;padding:14px 16px}
+.rank b{font-size:20px}
+.bar{height:10px;border-radius:6px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--yel);border-radius:6px}
+.hero{--ink:#fff;--bg:var(--band);max-width:420px;width:100%;margin:0 auto}
+.heronote{text-align:center;font-size:15px;color:#e7defa;margin:8px 0 0}
+.hbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.hbtns .btn{min-height:46px;padding:10px 16px}
+.hero .btn.sec{background:rgba(255,255,255,.14);color:#fff}
+.wrap{max-width:980px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.qwrap{max-width:680px}
+.modes{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:4px}
+.mode{border:0;border-radius:16px;padding:16px;text-align:left;min-height:88px;background:var(--card);display:flex;gap:12px;align-items:center}
+.mode b{display:block;font-size:17px}
+.mode span{font-size:14px;color:var(--mut)}
+.mode.hot{background:var(--yel);color:#16121f}
+.mode.hot span{color:#3d3820}
+.mode.hot .w{stroke:#16121f}
+.mode svg{flex:none;width:44px;height:44px}
+.topics{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.tp{border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:12px 14px;text-align:left;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 12px;align-items:center;min-height:76px}
+.tp:active,.mode:active,.opt:active,.btn:active{transform:scale(.98)}
+.tp .sym{width:56px;height:28px;grid-row:span 2}
+.tp b{font-size:16px;line-height:1.2}
+.tp small{color:var(--mut);font-size:13px}
+.stars{color:var(--yel);letter-spacing:2px;font-size:15px;-webkit-text-stroke:.6px #a98400}
+.stars .no{color:transparent;-webkit-text-stroke:1px var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{border:0;border-radius:14px;min-height:50px;padding:12px 20px;font-weight:600;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.sec{background:var(--card);color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:#6a3fd0;color:#fff}:root:not([data-theme=light]) .btn.sec{background:var(--card);color:var(--ink)}}
+:root[data-theme=dark] .btn{background:#6a3fd0;color:#fff}
+:root[data-theme=dark] .btn.sec{background:var(--card);color:var(--ink)}
+.btn.y,:root[data-theme=dark] .btn.y{background:var(--yel);color:#16121f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.y{background:var(--yel);color:#16121f}}
+.btn.ghost,:root[data-theme=dark] .btn.ghost{background:none;color:var(--blue);padding-inline:8px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.ghost{background:none;color:var(--blue)}}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.sym{display:block}
+.w{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.st{fill:var(--ink);font:800 17px Lexend,sans-serif;text-anchor:middle;dominant-baseline:central}
+.gl{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bk{width:100%;height:auto;display:block;max-width:300px;margin:0 auto}
+.phbar{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:2px;margin-top:8px}
+.phbar span{height:30px;display:grid;place-items:center;font-size:13px;font-weight:600;border-radius:5px}
+.phbar span.on{outline:3px solid var(--ink);outline-offset:1px;position:relative;z-index:1}
+.phlab{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:4px}
+.hero .phlab{color:#e7defa}
+.learn{background:var(--card);border-radius:18px;padding:16px 18px;margin-top:14px}
+.learn ul{padding-left:20px;margin:.4em 0}
+.learn li{margin:.35em 0}
+.learn h4{margin:16px 0 4px;font-size:16px}
+.f{font-weight:800;font-size:19px;color:var(--blue)}
+.exp{background:var(--bg);border-radius:14px;padding:12px 14px;margin:12px 0}
+.tag{display:inline-block;background:var(--yel);color:#16121f;border-radius:8px;padding:1px 8px;font-weight:800;font-size:13px;margin-right:6px}
+.book{display:inline-flex;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:4px}
+.book b{color:var(--ink)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.steps span{background:var(--bg);border-radius:10px;padding:7px 11px;font-weight:600}
+.steps i{font-style:normal;color:var(--mut);font-size:14px}
+.eqs p{font-weight:600;font-size:17px;background:var(--bg);border-radius:10px;padding:8px 12px;margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+.scroll{overflow-x:auto}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px;color:var(--mut)}
+.qhead .pts{margin-left:auto;font-weight:800;color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+.prog{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.prog.t i{background:var(--yel);transition:none}
+.streak{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--ink)}
+.streak svg{width:22px;height:22px}
+.qcard{background:var(--card);border-radius:20px;padding:18px}
+.qt{font-size:19px;font-weight:600;line-height:1.35}
+.fx{font-size:clamp(34px,9vw,52px);font-weight:800;text-align:center;margin:14px 0 4px;background:var(--bg);border-radius:14px;padding:10px}
+.eq{font-size:clamp(17px,4.6vw,21px);font-weight:600;background:var(--bg);border-radius:14px;padding:14px 10px;margin-top:12px;text-align:center;line-height:1.7}
+.gap{display:inline-block;min-width:2.4em;border-bottom:3px solid var(--blue);color:var(--blue);text-align:center}
+.lab{background:var(--bg);border-radius:14px;padding:12px;margin-top:12px}
+.lab .bk{max-width:230px}
+.rng{width:100%;margin-top:14px;accent-color:var(--blue);height:44px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts.so{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{display:block;width:100%;text-align:left;min-height:54px;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font-size:16px;line-height:1.35}
+.opts.so .opt{padding:10px}
+.opts.so .opt svg{width:100%;height:auto;max-height:110px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.inrow{display:flex;gap:10px;align-items:center;margin-top:16px}
+.num{flex:1;font:600 22px Lexend,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);width:100%}
+.num.ok{border-color:var(--ok)}
+.num.bad{border-color:var(--bad)}
+.unit{font-weight:800;font-size:22px;white-space:nowrap}
+.hint{margin-top:10px;font-size:15px;background:var(--bg);border-radius:12px;padding:10px 12px}
+.hint:empty{display:none}
+.fb{margin-top:14px;border-radius:16px;padding:14px 16px}
+.fb:empty{display:none}
+.fb.ok{background:var(--okbg)}
+.fb.bad{background:var(--badbg)}
+.fb b.big{font-size:18px;display:block}
+.fb.ok b.big{color:var(--ok)}
+.fb.bad b.big{color:var(--bad)}
+.act{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:18px 0 max(12px,env(safe-area-inset-bottom));display:flex;gap:10px}
+.act .btn{flex:1}
+.act .btn.ghost,.act .btn.sec{flex:0 0 auto}
+.small{font-size:14px;color:var(--mut)}
+.big{font-size:clamp(44px,12vw,72px);font-weight:800;line-height:1}
+.res{text-align:center;padding:10px 0}
+.res .stars{font-size:40px;letter-spacing:8px}
+.note{display:inline-grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--yel);color:#16121f;font-size:52px;font-weight:800;margin:8px auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px;margin:16px 0}
+.kpi{background:var(--card);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mut)}
+.rv{border-top:1px solid var(--line);padding:12px 0}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row .m{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.row .m i{display:block;height:100%;background:var(--blue)}
+.row span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.fcards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.fcards .learn{margin:0}
+.lvup{background:var(--yel);color:#16121f;border-radius:16px;padding:14px;margin:12px 0;font-weight:600}
+.confirm{background:var(--badbg);border-radius:14px;padding:14px;margin-top:10px}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+.pop{animation:pop .35s ease}
+.liq{transition:fill .4s}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}.prog i,.liq{transition:none}}
+@media (max-width:600px){.qt{font-size:18px}.qcard{padding:14px;border-radius:16px}table{font-size:14px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="brand" data-a="home" aria-label="Zur Startseite">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 27h14l3 7H10z" fill="#ffd23f"/><path d="M15 4h10M17 4v11L8 35h24L23 15V4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    Säuretrainer
+  </button>
+  <div class="tstat"><span id="tRank">Wassertropfen</span><b id="tXp">0 Punkte</b></div>
+</header>
+<div id="app"><div class="wrap"><p>Lädt …</p></div></div>
+<script>
+{
+const app=document.getElementById('app');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fm=(x,d=3)=>Number(x).toLocaleString('de-DE',{maximumFractionDigits:d});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Formel-Schreibweise: {H2SO4} {SO4^2-} {H3O^+} ---------- */
+const C=s=>s.replace(/\^([0-9]*[+-])/g,(m,a)=>'<sup>'+a.replace('-','−')+'</sup>').replace(/([A-Za-z)])(\d+)/g,'$1<sub>$2</sub>');
+const F=h=>String(h).replace(/\{([^{}]+)\}/g,(m,s)=>C(s));
+const render=h=>{app.innerHTML=F(h)};
+
+/* ---------- Speicher ---------- */
+const KEY='saeuretrainer9_v1';
+const fresh=()=>({xp:0,ans:{},stars:{},blitz:0,tests:[],learned:{}});
+let S=fresh();
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&typeof d.xp==='number')S=Object.assign(fresh(),d)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- Ränge ---------- */
+const LV=[[0,'Wassertropfen'],[100,'Laborneuling'],[250,'Reagenzglas-Rookie'],[500,'Pipetten-Profi'],[850,'Indikator-Kenner'],[1300,'pH-Detektiv'],[1900,'Ionen-Jäger'],[2700,'Säure-Bändiger'],[3700,'Laborleitung'],[5000,'Chemie-Legende']];
+const lvl=x=>{let i=0;while(i<LV.length-1&&x>=LV[i+1][0])i++;return i};
+function updateTop(){const i=lvl(S.xp);document.getElementById('tRank').textContent='Rang '+(i+1)+': '+LV[i][1];document.getElementById('tXp').textContent=fm(S.xp)+' Punkte'}
+
+/* ---------- Indikatorfarben ---------- */
+const UI=['#b5122b','#d7262b','#ec4f27','#f47c26','#f8a623','#f5cd22','#d3d62a','#6fbf3f','#2f9e4b','#16928a','#1d7cc0','#2758a6','#363b92','#462c84','#552277'];
+const RK=['#c8102e','#cc1c40','#c9264f','#c2305f','#b13876','#9c3f8c','#87449c','#74489f','#5552b5','#3f68c4','#2f8fae','#2fa07a','#4caf45','#a9be2c','#e3c521'];
+const col=(ind,p)=>(ind==='rk'?RK:UI)[p];
+const uiName=p=>p<=2?'rot':p<=4?'orange':p<=6?'gelb':p===7?'grün':p<=9?'blaugrün':p<=11?'blau':'violett';
+const rkName=p=>p<=3?'rot':p<=6?'rotviolett':p===7?'violett':p<=9?'blau':p<=12?'grün':'gelb';
+const cName=(ind,p)=>ind==='rk'?rkName(p):uiName(p);
+const indN=ind=>ind==='rk'?'Rotkraut-Saft':'Universalindikator';
+const klass=p=>p<7?(p<=3?'stark sauer':'schwach sauer'):p===7?'neutral':p>=11?'stark alkalisch':'schwach alkalisch';
+const lum=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000};
+const phbar=(ind,on)=>`<div class="phbar" aria-hidden="true">${(ind==='rk'?RK:UI).map((c,i)=>`<span class="${i===on?'on':''}" style="background:${c};color:${lum(c)>150?'#16121f':'#fff'}">${i}</span>`).join('')}</div><div class="phlab"><span>sauer</span><span>neutral</span><span>alkalisch</span></div>`;
+
+/* ---------- Zeichnungen ---------- */
+function beaker(ph,ind,drop){const c=col(ind,ph);return `<svg class="bk" viewBox="0 0 260 226" role="img" aria-label="Becherglas mit ${indN(ind)}, pH ${ph}, Farbe ${cName(ind,ph)}">
+<ellipse cx="130" cy="214" rx="86" ry="8" fill="#000" opacity=".18"/>
+<path d="M62 48V196Q62 214 80 214H180Q198 214 198 196V48Z" fill="#fff" opacity=".07"/>
+<path class="liq" d="M65 104H195V196Q195 211 180 211H80Q65 211 65 196Z" fill="${c}"/>
+<path d="M65 150H195V196Q195 211 180 211H80Q65 211 65 196Z" fill="#000" opacity=".1"/>
+<path d="M65 104H195V111H65Z" fill="#fff" opacity=".25"/>
+<rect x="74" y="58" width="9" height="140" rx="4.5" fill="#fff" opacity=".3"/>
+<path class="gl" d="M52 46Q62 46 62 54V196Q62 214 80 214H180Q198 214 198 196V46"/>
+<path class="gl" style="stroke-width:2" d="M170 80H186M176 110H186M170 140H186M176 170H186"/>
+${drop?`<rect x="120" y="0" width="20" height="24" rx="9" fill="#ffd23f"/><path class="gl" style="stroke-width:2.5" d="M124 24V58L130 70L136 58V24Z"/><path d="M130 78q-6 8-6 12a6 6 0 0 0 12 0q0-4-6-12Z" fill="${drop}" stroke="var(--ink)" stroke-width="1.5"/>`:''}
+</svg>`}
+const tube=c=>`<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M42 34V64a8 8 0 0 0 16 0V34Z" fill="${c}"/><path d="M40 6V64a10 10 0 0 0 20 0V6M35 6H65" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+/* ---------- Symbole für Themen ---------- */
+const IC={
+ drop:'<path d="M50 4C42 18 36 26 36 33a14 14 0 0 0 28 0c0-7-6-15-14-29Z" fill="#d7262b"/><path class="w" d="M50 4C42 18 36 26 36 33a14 14 0 0 0 28 0c0-7-6-15-14-29Z"/>',
+ fizz:'<path d="M42 28V40a8 8 0 0 0 16 0V28Z" fill="#f47c26"/><path class="w" d="M40 4V40a10 10 0 0 0 20 0V4M35 4H65"/><circle class="w" cx="47" cy="22" r="2.5"/><circle class="w" cx="53" cy="14" r="2"/><circle class="w" cx="70" cy="10" r="2.5"/><circle class="w" cx="76" cy="20" r="2"/>',
+ tubes:'<path d="M22 24V40a6 6 0 0 0 12 0V24Z" fill="#d7262b"/><path d="M44 24V40a6 6 0 0 0 12 0V24Z" fill="#6fbf3f"/><path d="M66 24V40a6 6 0 0 0 12 0V24Z" fill="#363b92"/><path class="w" d="M22 6V40a6 6 0 0 0 12 0V6M44 6V40a6 6 0 0 0 12 0V6M66 6V40a6 6 0 0 0 12 0V6"/>',
+ scale:UI.filter((c,i)=>i%2===0).map((c,i)=>`<rect x="${6+i*11.4}" y="12" width="10.4" height="26" rx="2" fill="${c}"/>`).join(''),
+ bottle:'<path d="M40 22H60V44H40Z" fill="#9fd3e8"/><path class="w" d="M45 4H55V12L61 20V45H39V20L45 12Z"/><circle class="w" cx="47" cy="34" r="2"/><circle class="w" cx="54" cy="28" r="2"/><circle class="w" cx="50" cy="40" r="1.5"/>',
+ flask:'<path d="M37 34H63L68 44H32Z" fill="#f5cd22"/><path class="w" d="M43 4H57M46 4V18L32 44H68L54 18V4"/>',
+ beaker:'<path d="M35 24H65V42a3 3 0 0 1-3 3H38a3 3 0 0 1-3-3Z" fill="#ec4f27"/><path class="w" d="M31 5H35V42a3 3 0 0 0 3 3H62a3 3 0 0 0 3-3V5"/>',
+ flame:'<path d="M50 6c8 10 14 16 14 25a14 14 0 0 1-28 0c0-6 4-10 7-14 1 5 3 7 5 7 0-6 0-11 2-18Z" fill="#f8a623"/><path class="w" d="M50 6c8 10 14 16 14 25a14 14 0 0 1-28 0c0-6 4-10 7-14 1 5 3 7 5 7 0-6 0-11 2-18Z"/>',
+ ion:'<circle cx="32" cy="25" r="15" fill="#ffd23f"/><circle class="w" cx="32" cy="25" r="15"/><path class="w" d="M25 25H39M32 18V32"/><circle class="w" cx="70" cy="25" r="15"/><path class="w" d="M63 25H77"/>',
+ formula:'<text x="50" y="26" class="st">H₂O</text>',
+ cloud:'<path class="w" d="M30 28a10 10 0 0 1 4-19a13 13 0 0 1 24 2a9 9 0 0 1 10 17Z"/><path d="M38 34l-3 8M50 34l-3 8M62 34l-3 8" stroke="#d7262b" stroke-width="3" stroke-linecap="round"/>',
+ lamp:'<path class="w" d="M0 25H36M64 25H100"/><circle cx="50" cy="25" r="14" fill="#ffd23f"/><circle class="w" cx="50" cy="25" r="14"/><path class="w" d="M40.1 15.1L59.9 34.9M59.9 15.1L40.1 34.9"/>'
+};
+const sv=(k,c='')=>`<svg class="sym ${c}" viewBox="0 0 100 50" aria-hidden="true">${IC[k]}</svg>`;
+
+/* ---------- Stoffdaten ---------- */
+const AC=[ // Name, Formel, Säurerest-Ion, Ionen-Name, Zahl H
+ ['Salzsäure','HCl','Cl^-','Chlorid',1],
+ ['Schwefelsäure','H2SO4','SO4^2-','Sulfat',2],
+ ['Kohlensäure','H2CO3','CO3^2-','Carbonat',2],
+ ['Schweflige Säure','H2SO3','SO3^2-','Sulfit',2]];
+const FAKE={HCl:['HCl2','H2Cl','ClH2'],H2SO4:['HSO4','H2S4O','H4SO2'],H2CO3:['HCO3','H2CO2','H3CO2'],H2SO3:['HSO3','H2S','H3SO2']};
+const PH=[['Magensaft',1],['Zitronensaft',2],['Cola',3],['Speiseessig',3],['Apfelsaft',4],['Mineralwasser mit Kohlensäure',5],['Kaffee',5],['Milch',6],['Reines Wasser',7],['Blut',7],['Meerwasser',8],['Seifenlösung',10],['Kalkwasser',12],['Abflussreiniger',14]];
+const ATOMS=[['HCl',2,0],['H2O',3,1],['H2SO4',7,4],['H2CO3',6,3],['H2SO3',6,3],['CO2',3,2],['SO2',3,2],['SO3',4,3],['CaCO3',5,3],['H3O^+',4,1]];
+const EQ=[ // Kategorien: r Reaktionen, k Kohlensäure, s Schwefel, c Salzsäure, i Ionen, h Herstellung
+ ['rc',[[1,'Zn'],[2,'HCl']],[[1,'ZnCl2'],[1,'H2']]],
+ ['r',[[1,'Mg'],[2,'HCl']],[[1,'MgCl2'],[1,'H2']]],
+ ['r',[[1,'Fe'],[2,'HCl']],[[1,'FeCl2'],[1,'H2']]],
+ ['rs',[[1,'Mg'],[1,'H2SO4']],[[1,'MgSO4'],[1,'H2']]],
+ ['rc',[[1,'CaCO3'],[2,'HCl']],[[1,'CaCl2'],[1,'H2O'],[1,'CO2']]],
+ ['rk',[[1,'Ca(OH)2'],[1,'CO2']],[[1,'CaCO3'],[1,'H2O']]],
+ ['kh',[[1,'C'],[1,'O2']],[[1,'CO2']]],
+ ['kh',[[1,'CO2'],[1,'H2O']],[[1,'H2CO3']],'⇌'],
+ ['k',[[1,'H2CO3']],[[1,'H2O'],[1,'CO2']]],
+ ['sh',[[1,'S'],[1,'O2']],[[1,'SO2']]],
+ ['sh',[[1,'SO2'],[1,'H2O']],[[1,'H2SO3']]],
+ ['s',[[2,'SO2'],[1,'O2']],[[2,'SO3']]],
+ ['sh',[[1,'SO3'],[1,'H2O']],[[1,'H2SO4']]],
+ ['ch',[[1,'H2'],[1,'Cl2']],[[2,'HCl']]],
+ ['ci',[[1,'HCl'],[1,'H2O']],[[1,'H3O^+'],[1,'Cl^-']]],
+ ['si',[[1,'H2SO4'],[2,'H2O']],[[2,'H3O^+'],[1,'SO4^2-']]],
+ ['ki',[[1,'H2CO3'],[2,'H2O']],[[2,'H3O^+'],[1,'CO3^2-']]],
+ ['i',[[1,'H2SO3'],[2,'H2O']],[[2,'H3O^+'],[1,'SO3^2-']]]];
+const POOL=['H2','O2','Cl2','CO2','SO2','SO3','H2O','HCl','H2SO4','H2SO3','H2CO3','H3O^+','Cl^-','SO4^2-','SO3^2-','CO3^2-','ZnCl2','MgCl2','CaCl2','CaCO3','MgSO4','C','S','NaCl','Zn','Mg'];
+const eqStr=(e,blank)=>{const side=(a,o)=>a.map(([k,s],i)=>(k>1?k+' ':'')+(blank===o+i?'<span class="gap">?</span>':`{${s}}`)).join(' + ');return side(e[1],0)+' '+(e[3]||'→')+' '+side(e[2],e[1].length)};
+
+/* ---------- Aufgaben-Bausteine ---------- */
+const mc=(q,o,ex,svg='')=>({t:'mc',q,svg,opts:shuf(o.map((h,i)=>({h,ok:i===0}))),ex});
+const nu=(q,ans,unit,ex,hint,svg='',tol=0)=>({t:'num',q,ans,unit,ex,hint,svg,tol});
+const B=(q,o,ex='',svg)=>()=>mc(q,o,ex,svg?svg():'');
+const fx=s=>`<div class="fx">{${s}}</div>`;
+
+/* ---------- Generatoren ---------- */
+function eqGap(cat){
+ const e=pick(EQ.filter(x=>!cat||x[0].includes(cat)));const all=e[1].concat(e[2]);const bi=Math.floor(Math.random()*all.length);const s=all[bi][1];
+ const others=shuf(POOL.filter(x=>x!==s&&!all.some(a=>a[1]===x))).slice(0,3);
+ return mc('Welcher Stoff fehlt in der Reaktionsgleichung?',[`{${s}}`,...others.map(x=>`{${x}}`)],`Vollständig: ${eqStr(e,-1)}`,`<div class="eq">${eqStr(e,bi)}</div>`);
+}
+const LAB=[
+ ['ui',0,6,'Stelle einen pH-Wert ein, bei dem die Lösung <b>sauer</b> ist.','Sauer heißt: pH kleiner als 7. Universalindikator wird rot, orange oder gelb.'],
+ ['ui',7,7,'Stelle eine <b>neutrale</b> Lösung ein.','Neutral ist pH 7. Universalindikator wird grün.'],
+ ['ui',1,2,'Stelle ungefähr den pH-Wert von <b>Magensaft</b> ein.','Magensaft enthält verdünnte Salzsäure und hat pH 1 bis 2.'],
+ ['ui',2,3,'Stelle ungefähr den pH-Wert von <b>Zitronensaft</b> ein.','Zitronensaft hat etwa pH 2 bis 3.'],
+ ['ui',4,6,'Stelle ungefähr den pH-Wert von <b>Sprudel</b> (Mineralwasser mit Kohlensäure) ein.','Kohlensäure ist eine schwache Säure: pH etwa 4 bis 6.'],
+ ['ui',12,14,'Stelle ungefähr den pH-Wert von <b>Abflussreiniger</b> ein.','Abflussreiniger ist stark alkalisch: pH 12 bis 14.'],
+ ['rk',0,3,'Der Rotkraut-Saft soll <b>rot</b> werden.','Rotkraut-Saft wird in sauren Lösungen rot.'],
+ ['rk',7,7,'Der Rotkraut-Saft soll <b>violett</b> bleiben.','Violett ist die Farbe von Rotkraut-Saft in neutraler Lösung (pH 7).'],
+ ['rk',13,14,'Der Rotkraut-Saft soll <b>gelb</b> werden.','In stark alkalischer Lösung wird Rotkraut-Saft gelb.'],
+ ['rk',10,12,'Der Rotkraut-Saft soll <b>grün</b> werden.','In alkalischer Lösung wird Rotkraut-Saft grün.']];
+function lab(only){const l=pick(LAB.filter(x=>!only||x[0]===only));let v;do v=Math.floor(Math.random()*15);while(v>=l[1]&&v<=l[2]);return{t:'lab',ind:l[0],lo:l[1],hi:l[2],q:l[3]+' Schiebe den Regler.',ex:l[4],v}}
+function indColor(ind){
+ const p=Math.floor(Math.random()*15),used=[cName(ind,p)],ps=[p];
+ for(const x of shuf([...Array(15).keys()])){if(ps.length>=4)break;const n=cName(ind,x);if(!used.includes(n)){used.push(n);ps.push(x)}}
+ const q=mc(`Welche Farbe zeigt <b>${indN(ind)}</b> bei <b>pH ${p}</b>?`,ps.map(x=>tube(col(ind,x))),`${indN(ind)} ist bei pH ${p} ${cName(ind,p)} – die Lösung ist ${klass(p)}.`);q.so=1;q.ans=cName(ind,p);return q}
+const G={
+ formName:()=>{const a=pick(AC);return mc('Welche Säure hat diese Formel?',[a[0],...AC.filter(x=>x!==a).map(x=>x[0])],`{${a[1]}} ist ${a[0]}.`,fx(a[1]))},
+ formPick:()=>{const a=pick(AC);const w=shuf(FAKE[a[1]].concat(AC.filter(x=>x!==a).map(x=>x[1]))).slice(0,3);return mc(`Welche Formel hat <b>${a[0]}</b>?`,[`{${a[1]}}`,...w.map(x=>`{${x}}`)],`${a[0]}: {${a[1]}}`)},
+ ionName:()=>{const a=pick(AC);return mc('Wie heißt dieses Säurerest-Ion?',[a[3]+'-Ion',...AC.filter(x=>x!==a).map(x=>x[3]+'-Ion')],`{${a[2]}} ist das ${a[3]}-Ion aus ${a[0]}.`,fx(a[2]))},
+ ionOf:()=>{const a=pick(AC);return mc(`Welches Säurerest-Ion bildet <b>${a[0]}</b> ({${a[1]}}) in Wasser?`,[`{${a[2]}} (${a[3]})`,...AC.filter(x=>x!==a).map(x=>`{${x[2]}} (${x[3]})`)],`${a[0]} gibt ${a[4]===1?'ein H<sup>+</sup>':a[4]+' H<sup>+</sup>'} ab, übrig bleibt {${a[2]}}.`)},
+ acidOfIon:()=>{const a=pick(AC);return mc(`Ein Salz enthält <b>${a[3]}-Ionen</b>. Von welcher Säure stammt es ab?`,[a[0],...AC.filter(x=>x!==a).map(x=>x[0])],`${a[3]} ({${a[2]}}) ist der Säurerest von ${a[0]} ({${a[1]}}).`)},
+ ionCharge:()=>{const a=pick(AC);const r=a[4]+'−';return mc(`Welche Ladung hat das Säurerest-Ion von <b>${a[0]}</b> ({${a[1]}})?`,[r,...['1−','2−','3−','2+','1+'].filter(x=>x!==r).slice(0,3)],`${a[1].startsWith('H2')?'Zwei':'Ein'} H-Atom${a[4]>1?'e':''} → ${a[4]} negative Ladung${a[4]>1?'en':''}: {${a[2]}}.`)},
+ atoms:()=>{const a=pick(ATOMS);const o=Math.random()<.4&&a[2]>0;return nu(o?`Wie viele <b>Sauerstoff-Atome</b> stecken in einem Teilchen {${a[0]}}?`:`Aus wie vielen <b>Atomen insgesamt</b> besteht ein Teilchen {${a[0]}}?`,o?a[2]:a[1],'Atome',`{${a[0]}}: ${o?a[2]+' O-Atome':a[1]+' Atome'}`,'Die kleine Zahl hinter einem Zeichen gilt nur für dieses Element. Ohne Zahl zählt das Atom einmal.',fx(a[0]))},
+ h3o:()=>{const a=pick(AC);return nu(`Wie viele <b>Oxonium-Ionen</b> ({H3O^+}) entstehen, wenn ein Teilchen <b>${a[0]}</b> ({${a[1]}}) vollständig mit Wasser reagiert?`,a[4],'',`Jedes H-Atom der Säure wird als H<sup>+</sup> an ein Wassermolekül abgegeben: ${a[4]} {H3O^+}.`,'Zähle die H-Atome in der Formel der Säure.')},
+ phClass:()=>{const s=pick(PH);const r=s[1]<7?'sauer':s[1]===7?'neutral':'alkalisch (basisch)';return mc(`<b>${s[0]}</b> hat etwa pH ${s[1]}. Die Lösung ist …`,[r,...['sauer','neutral','alkalisch (basisch)'].filter(x=>x!==r),'Das kann man am pH-Wert nicht sehen'],`pH unter 7: sauer, genau 7: neutral, über 7: alkalisch.`)},
+ phMore:()=>{const [a,b]=shuf(PH.filter(x=>x[1]<7)).filter((x,i,arr)=>i<1||x[1]!==arr[0][1]).slice(0,2);const s=a[1]<b[1]?a:b,o=s===a?b:a;return mc(`Welche Lösung ist <b>saurer</b>?`,[`${s[0]} (pH ${s[1]})`,`${o[0]} (pH ${o[1]})`,'Beide sind gleich sauer','Das hängt nur von der Menge ab'],'Je kleiner der pH-Wert, desto saurer die Lösung.')},
+ phDil:()=>{const p=pick([1,2,3]),k=pick([1,2,3]);const f=10**k;return nu(`Eine saure Lösung hat <b>pH ${p}</b>. Sie wird mit Wasser <b>${fm(f)}-fach</b> verdünnt. Welchen pH-Wert hat sie danach?`,p+k,'',`10-fach verdünnt → pH steigt um 1. ${fm(f)}-fach → um ${k}: pH ${p+k}.`,'Jede 10-fache Verdünnung erhöht den pH-Wert um 1.')},
+ phFold:()=>{const a=pick([1,2,3,4]),d=pick([1,2,3]);return nu(`Wie viel Mal saurer ist eine Lösung mit <b>pH ${a}</b> als eine mit <b>pH ${a+d}</b>?`,10**d,'-mal',`${d} Stufe${d>1?'n':''} Unterschied: ${Array(d).fill(10).join(' · ')} = <b>${fm(10**d)}</b>-mal.`,'Jede pH-Stufe bedeutet den Faktor 10.')},
+ indUI:()=>indColor('ui'),
+ indRK:()=>indColor('rk'),
+ labUI:()=>lab('ui'),labRK:()=>lab('rk'),labAny:()=>lab(),
+ metal:()=>{const m=pick([['Zink',1],['Magnesium',1],['Eisen',1],['Aluminium',1],['Kupfer',0],['Silber',0],['Gold',0]]);const r=m[1]?'Gasbläschen: Es entsteht Wasserstoff':'Nichts – das Metall reagiert nicht';return mc(`Du gibst ein Stück <b>${m[0]}</b> in verdünnte Salzsäure. Was beobachtest du?`,[r,m[1]?'Nichts – das Metall reagiert nicht':'Gasbläschen: Es entsteht Wasserstoff','Gasbläschen: Es entsteht Kohlenstoffdioxid','Die Lösung wird sofort blau'],m[1]?`${m[0]} ist ein unedles Metall: Metall + Säure → Salz + Wasserstoff.`:`${m[0]} ist ein edles Metall und reagiert nicht mit verdünnter Salzsäure.`)},
+ gasTest:()=>{const g=pick([['Wasserstoff','Knallgasprobe: Es pfeift oder knallt an der Flamme'],['Kohlenstoffdioxid','Kalkwasser wird trüb (milchig)'],['Sauerstoff','Glimmspanprobe: Ein glimmender Span flammt auf']]);const all=['Knallgasprobe: Es pfeift oder knallt an der Flamme','Kalkwasser wird trüb (milchig)','Glimmspanprobe: Ein glimmender Span flammt auf','Universalindikator wird grün'];return mc(`Mit welchem Nachweis erkennst du <b>${g[0]}</b>?`,[g[1],...all.filter(x=>x!==g[1])],`${g[0]}: ${g[1]}.`)},
+ cond:()=>{const s=pick([['destilliertes Wasser',0,'Es enthält fast keine Ionen.'],['verdünnte Salzsäure',1,'Sie enthält Oxonium- und Chlorid-Ionen.'],['trockenes Chlorwasserstoff-Gas',0,'Es besteht aus Molekülen – Ionen entstehen erst in Wasser.'],['Zuckerlösung',0,'Zucker bildet in Wasser keine Ionen.'],['Kochsalzlösung',1,'Natrium- und Chlorid-Ionen sind frei beweglich.'],['verdünnte Schwefelsäure',1,'Sie enthält Oxonium- und Sulfat-Ionen.'],['reiner Alkohol',0,'Er enthält keine Ionen.'],['Zitronensaft',1,'Die Säure darin bildet Ionen.']]);const y='Ja, es enthält frei bewegliche Ionen',n='Nein, es enthält keine frei beweglichen Ionen';return mc(`Leitet <b>${s[0]}</b> den elektrischen Strom (gut)?`,[s[1]?y:n,s[1]?n:y,'Ja, weil alle Flüssigkeiten leiten','Nein, weil Säuren nie leiten'],s[2],sv('lamp','qsym'))},
+ oxide:()=>{const o=pick([['CO2','H2CO3','Kohlensäure'],['SO2','H2SO3','Schweflige Säure'],['SO3','H2SO4','Schwefelsäure']]);if(Math.random()<.5)return mc(`Welche Säure entsteht, wenn <b>{${o[0]}}</b> mit Wasser reagiert?`,[`${o[2]} ({${o[1]}})`,...[['Kohlensäure','H2CO3'],['Schweflige Säure','H2SO3'],['Schwefelsäure','H2SO4'],['Salzsäure','HCl']].filter(x=>x[0]!==o[2]).slice(0,3).map(x=>`${x[0]} ({${x[1]}})`)],`{${o[0]}} + {H2O} → {${o[1]}}`);return mc(`Aus welchem Nichtmetalloxid entsteht mit Wasser <b>${o[2]}</b>?`,[`{${o[0]}}`,...['CO2','SO2','SO3','CO','H2O'].filter(x=>x!==o[0]).slice(0,3).map(x=>`{${x}}`)],`{${o[0]}} + {H2O} → {${o[1]}}`)},
+ eqR:()=>eqGap('r'),eqK:()=>eqGap('k'),eqS:()=>eqGap('s'),eqC:()=>eqGap('c'),eqI:()=>eqGap('i'),eqH:()=>eqGap('h')
+};
+
+/* ---------- Themen ---------- */
+const exp=(t,h,b)=>`<div class="exp"><span class="tag">${t}</span><b>${h}</b><br>${b}</div>`;
+const T=[
+{id:'eigen',n:'Eigenschaften & Leitfähigkeit',i:'drop',buch:'Im Buch erklärt anhand der Salzsäure · Üben: S. 242/1, 2, 3, 4, 6, 8',learn:`<h4>Allgemeine Eigenschaften saurer Lösungen</h4><ul><li>schmecken <b>sauer</b> (im Labor nie probieren!)</li><li>wirken <b>ätzend</b> auf Haut, Stoffe und viele Materialien</li><li>färben <b>Indikatoren</b>: Universalindikator rot bis gelb, Rotkraut-Saft rot</li><li><b>leiten den elektrischen Strom</b></li><li>reagieren mit <b>unedlen Metallen</b> (Wasserstoff entsteht) und mit <b>Kalk</b> (Kohlenstoffdioxid entsteht)</li><li>haben einen <b>pH-Wert unter 7</b></li></ul>${exp('SV','Allgemeine Eigenschaften','Verschiedene verdünnte Säuren werden mit Indikator, einem Magnesiumband und einem Stück Kalk getestet. Alle zeigen dasselbe Verhalten – das liegt an den Oxonium-Ionen, die alle Säuren in Wasser bilden.')}<h4>Leitfähigkeit – begründen können!</h4><ul><li><b>Destilliertes Wasser</b> leitet fast gar nicht.</li><li><b>Trockenes Chlorwasserstoff-Gas</b> ({HCl}) leitet nicht – es besteht aus Molekülen.</li><li>Löst man es in Wasser, leitet die Lösung (Salzsäure) gut.</li><li><b>Begründung:</b> In der sauren Lösung gibt es <b>frei bewegliche Ionen</b> ({H3O^+} und Säurerest-Ionen). Sie transportieren die elektrische Ladung.</li></ul>${exp('LV','Leitfähigkeit','Ein Stromkreis mit Lampe (oder Strommesser) und zwei Elektroden: In destilliertem Wasser bleibt die Lampe dunkel. Nach Zugabe von etwas Säure leuchtet sie.')}<h4>Sicherheit</h4><ul><li>Immer <b>Schutzbrille</b> tragen, Spritzer sofort mit viel Wasser abspülen.</li><li>Beim Verdünnen: <b>„Erst das Wasser, dann die Säure, sonst geschieht das Ungeheure.“</b></li></ul>`,b:[
+ B('Woran erkennt man eine saure Lösung sicher und ungefährlich?',['Am Indikator, z. B. Universalindikator wird rot','Am Geschmack','Am Geruch','An der Farbe der Lösung'],'Probieren ist im Labor verboten. Ein Indikator zeigt sicher, ob eine Lösung sauer ist.'),
+ B('Welche Eigenschaft haben <b>alle</b> sauren Lösungen?',['Sie leiten den elektrischen Strom','Sie sind gelb','Sie brennen','Sie riechen stechend'],'Alle sauren Lösungen enthalten frei bewegliche Ionen und leiten deshalb Strom.'),
+ B('Warum leitet Salzsäure den Strom, trockenes Chlorwasserstoff-Gas aber nicht?',['In Wasser entstehen frei bewegliche Ionen','Gas ist zu kalt','Wasser selbst leitet sehr gut','Chlor leitet erst ab 100 °C'],'{HCl} + {H2O} → {H3O^+} + {Cl^-}: Erst in Wasser bilden sich Ionen, die die Ladung transportieren.'),
+ B('Destilliertes Wasser leitet den Strom fast gar nicht. Warum?',['Es enthält fast keine Ionen','Es ist zu sauber für Elektronen','Es ist neutral und deshalb ein Metall','Es enthält zu viel Sauerstoff'],'Ohne frei bewegliche Ionen kann keine Ladung transportiert werden.'),
+ B('Was bedeutet „ätzend“?',['Der Stoff zerstört Haut und Materialien','Der Stoff ist giftig beim Einatmen','Der Stoff brennt leicht','Der Stoff ist umweltfreundlich'],'Darum gilt: Schutzbrille und Handschuhe tragen.'),
+ B('Wie verdünnt man eine konzentrierte Säure richtig?',['Die Säure langsam ins Wasser gießen','Wasser schnell in die Säure kippen','Beides gleichzeitig in ein Glas','Die Säure erhitzen'],'„Erst das Wasser, dann die Säure, sonst geschieht das Ungeheure.“ Sonst kann die Säure heiß herausspritzen.'),
+ B('Säure spritzt dir auf die Hand. Was tust du zuerst?',['Sofort mit viel Wasser abspülen','Mit einem Tuch verreiben','Warten, ob es brennt','Mit Seife einreiben und abtrocknen'],'Viel Wasser verdünnt die Säure schnell. Danach der Lehrkraft Bescheid geben.'),
+ B('Welchen pH-Wert haben saure Lösungen?',['Kleiner als 7','Genau 7','Größer als 7','Immer 14'],'Sauer: pH unter 7.')
+],g:['cond','cond']},
+{id:'reakt',n:'Reaktionen mit Kalk & Metallen',i:'fizz',buch:'Im Buch erklärt anhand der Salzsäure · Üben: S. 242',learn:`<h4>Säure + unedles Metall</h4><p><span class="f">Säure + unedles Metall → Salz + Wasserstoff</span></p><div class="eqs"><p>{Zn} + 2 {HCl} → {ZnCl2} + {H2}</p><p>{Mg} + 2 {HCl} → {MgCl2} + {H2}</p></div><ul><li><b>Unedle Metalle</b> (Magnesium, Zink, Eisen, Aluminium) lösen sich unter Gasentwicklung auf.</li><li><b>Edle Metalle</b> (Kupfer, Silber, Gold) reagieren nicht mit verdünnter Salzsäure.</li><li>Dampft man die Lösung ein, bleibt ein <b>Salz</b> zurück (z. B. Zinkchlorid).</li><li><b>Nachweis Wasserstoff: Knallgasprobe</b> – Reagenzglas mit der Öffnung nach unten an die Flamme: Es pfeift oder knallt.</li></ul>${exp('SV','Säure und unedle Metalle','Zink oder Magnesium in verdünnte Salzsäure geben, das Gas auffangen und die Knallgasprobe machen.')}<h4>Säure + Kalk</h4><p><span class="f">Säure + Kalk → Salz + Wasser + Kohlenstoffdioxid</span></p><div class="eqs"><p>{CaCO3} + 2 {HCl} → {CaCl2} + {H2O} + {CO2}</p></div><ul><li><b>Kalk</b> = Calciumcarbonat {CaCO3}: Kalkstein, Marmor, Eierschale, Kesselstein.</li><li>Es schäumt stark, Kohlenstoffdioxid entweicht.</li><li><b>Nachweis Kohlenstoffdioxid:</b> Gas in <b>Kalkwasser</b> leiten – es wird <b>trüb</b> (milchig).</li><li>Anwendung: Entkalken von Wasserkocher und Kaffeemaschine mit Essig- oder Citronensäure.</li></ul>${exp('SV','Säure und Kalk','Salzsäure auf ein Stück Kalk oder Marmor tropfen. Das Gas in Kalkwasser leiten.')}`,b:[
+ B('Welches Gas entsteht, wenn Zink mit Salzsäure reagiert?',['Wasserstoff','Sauerstoff','Kohlenstoffdioxid','Chlor'],'Säure + unedles Metall → Salz + Wasserstoff.'),
+ B('Welches Gas entsteht, wenn Säure auf Kalk tropft?',['Kohlenstoffdioxid','Wasserstoff','Sauerstoff','Stickstoff'],'Säure + Kalk → Salz + Wasser + Kohlenstoffdioxid.'),
+ B('Wie weist man Wasserstoff nach?',['Mit der Knallgasprobe','Mit Kalkwasser','Mit der Glimmspanprobe','Mit Rotkraut-Saft'],'Gas auffangen und an die Flamme halten: Es pfeift oder knallt.'),
+ B('Wie weist man Kohlenstoffdioxid nach?',['Kalkwasser wird trüb','Knallgasprobe','Glimmspan flammt auf','Indikator wird grün'],'{Ca(OH)2} + {CO2} → {CaCO3} + {H2O}: Der entstehende Kalk macht das Wasser milchig.'),
+ B('Welches Metall reagiert <b>nicht</b> mit verdünnter Salzsäure?',['Kupfer','Zink','Magnesium','Eisen'],'Kupfer ist ein edles Metall.'),
+ B('Was bleibt übrig, wenn man die Lösung nach der Reaktion von Zink mit Salzsäure eindampft?',['Ein Salz (Zinkchlorid)','Reines Zink','Nichts','Wasserstoff'],'Metall + Säure → Salz + Wasserstoff. Der Wasserstoff ist entwichen, das Salz bleibt.'),
+ B('Welcher Stoff besteht hauptsächlich aus Calciumcarbonat?',['Marmor','Glas','Kochsalz','Kupfer'],'Kalkstein, Marmor, Eierschalen und Kesselstein bestehen aus {CaCO3}.'),
+ B('Warum entkalkt man den Wasserkocher mit Essig oder Citronensäure?',['Die Säure reagiert mit dem Kalk und löst ihn auf','Die Säure kühlt den Kocher','Die Säure macht das Wasser weicher, ohne zu reagieren','Essig bildet eine Schutzschicht'],'Säure + Kalk → Salz + Wasser + Kohlenstoffdioxid. Das Salz ist wasserlöslich.')
+],g:['metal','gasTest','eqR']},
+{id:'indik',n:'Indikatoren',i:'tubes',buch:'S. 218/219 · Üben: 218/1, 2 und 219/1, 4',learn:`<p><b>Indikatoren</b> sind Farbstoffe, die durch ihre Farbe anzeigen, ob eine Lösung <b>sauer, neutral oder alkalisch</b> ist.</p><h4>Universalindikator (UI)</h4><p>Ein Gemisch aus mehreren Farbstoffen – zeigt den pH-Wert ziemlich genau. Als Lösung oder als Papier.</p>${phbar('ui',-1)}<p class="small">rot → orange → gelb (sauer) · grün (neutral) · blau → violett (alkalisch)</p><h4>Rotkraut-Saft (Blaukraut)</h4><p>Ein natürlicher Indikator aus dem Gemüse.</p>${phbar('rk',-1)}<p class="small">rot (sauer) · violett (neutral) · blau → grün → gelb (alkalisch)</p>${exp('SV','Rotkraut-Indikator','Rotkraut klein schneiden, mit heißem Wasser übergießen, ziehen lassen und abfiltrieren. Den violetten Saft zu Essig, Wasser, Seifenlösung usw. geben und die Farben vergleichen.')}<h4>Weitere Indikatoren</h4><ul><li><b>Lackmus</b>: rot in sauren, blau in alkalischen Lösungen.</li><li><b>Phenolphthalein</b>: farblos in sauren und neutralen, pink in alkalischen Lösungen.</li></ul>`,b:[
+ B('Was ist ein Indikator?',['Ein Farbstoff, der anzeigt, ob eine Lösung sauer, neutral oder alkalisch ist','Ein Messgerät für Strom','Eine besonders starke Säure','Ein Stoff, der Säuren neutralisiert'],'Indikator heißt „Anzeiger“.'),
+ B('Universalindikator wird <b>grün</b>. Die Lösung ist …',['neutral','stark sauer','stark alkalisch','schwach sauer'],'Grün bedeutet pH 7.'),
+ B('Universalindikator wird <b>rot</b>. Die Lösung ist …',['sauer','neutral','alkalisch','salzig'],'Rot bis gelb zeigt saure Lösungen an.'),
+ B('Welche Farbe hat Rotkraut-Saft in <b>neutraler</b> Lösung?',['Violett','Rot','Gelb','Grün'],'Rot = sauer, violett = neutral, blau/grün/gelb = alkalisch.'),
+ B('Du gibst Essig zu Rotkraut-Saft. Welche Farbe entsteht?',['Rot','Blau','Grün','Gelb'],'Essig ist sauer – Rotkraut-Saft wird rot.'),
+ B('Warum zeigt Universalindikator viele verschiedene Farben?',['Er ist ein Gemisch aus mehreren Farbstoffen','Er enthält Rotkraut','Er reagiert mit Licht','Er ist ein Metall'],'Darum kann man mit ihm den pH-Wert recht genau bestimmen.'),
+ B('Welche Farbe hat Lackmus in saurer Lösung?',['Rot','Blau','Grün','Farblos'],'Lackmus: rot = sauer, blau = alkalisch.')
+],g:['indUI','indRK','labRK','labUI']},
+{id:'ph',n:'Stärke & pH-Wert',i:'scale',buch:'S. 218/219',learn:`<ul><li>Die <b>pH-Skala</b> reicht von <b>0 bis 14</b>: unter 7 sauer, 7 neutral, über 7 alkalisch (basisch).</li><li><b>Je kleiner der pH-Wert, desto saurer</b> – desto mehr Oxonium-Ionen ({H3O^+}) sind in der Lösung.</li><li>Eine pH-Stufe bedeutet den <b>Faktor 10</b>: pH 2 ist 10-mal saurer als pH 3 und 100-mal saurer als pH 4.</li><li><b>Verdünnen</b> mit Wasser: 10-fach verdünnt → pH steigt um 1. Eine Säure wird durch Verdünnen nie alkalisch, sie nähert sich pH 7.</li><li><b>Starke Säuren</b>: Salzsäure, Schwefelsäure. <b>Schwache Säuren</b>: Kohlensäure, Essigsäure, Citronensäure.</li><li>Messen: mit Universalindikator-Papier und Farbskala oder mit einem elektronischen pH-Meter.</li></ul><h4>pH-Werte aus dem Alltag (ungefähr)</h4>${PH.map(s=>`<div class="row"><span>${s[0]}</span><span class="m"><i style="width:${Math.max(4,s[1]/14*100)}%;background:${UI[s[1]]}"></i></span><span>pH ${s[1]}</span></div>`).join('')}${exp('SV','pH-Werte messen','Haushaltsstoffe (Essig, Zitronensaft, Sprudel, Seifenwasser …) mit Universalindikator-Papier testen und den pH-Wert mit der Farbskala ablesen.')}`,b:[
+ B('Was gilt für eine Lösung mit pH 3 im Vergleich zu pH 5?',['pH 3 ist 100-mal saurer','pH 5 ist saurer','pH 3 ist 2-mal saurer','Beide sind gleich sauer'],'2 Stufen Unterschied: 10 · 10 = 100.'),
+ B('Was passiert mit dem pH-Wert, wenn man eine Säure mit Wasser verdünnt?',['Er steigt in Richtung 7','Er sinkt in Richtung 0','Er steigt über 7','Er bleibt gleich'],'Weniger Oxonium-Ionen pro Liter → weniger sauer, aber nie alkalisch.'),
+ B('Welche Säure ist eine <b>schwache</b> Säure?',['Kohlensäure','Salzsäure','Schwefelsäure','Alle sind gleich stark'],'Kohlensäure bildet nur wenige Oxonium-Ionen: pH etwa 4–6.'),
+ B('Wofür steht ein <b>kleiner</b> pH-Wert?',['Viele Oxonium-Ionen – stark sauer','Wenige Ionen – fast neutral','Stark alkalisch','Viel Salz'],'Je mehr {H3O^+}, desto saurer und desto kleiner der pH-Wert.'),
+ B('Welchen pH-Wert hat reines Wasser?',['7','0','14','5,6'],'Reines Wasser ist neutral.'),
+ B('Womit kann man den pH-Wert genau messen?',['Mit einem pH-Meter','Mit einem Thermometer','Mit einer Waage','Mit Kalkwasser'],'Ein pH-Meter misst elektronisch; Universalindikator-Papier liefert einen guten Näherungswert.')
+],g:['phClass','phMore','phDil','phFold','labUI']},
+{id:'kohlen',n:'Kohlensäure',i:'bottle',buch:'S. 224/225 · Üben: 224/1–3',learn:`<p class="f" style="font-size:24px">{H2CO3}</p><h4>Herstellung</h4><div class="eqs"><p>{C} + {O2} → {CO2}</p><p>{CO2} + {H2O} ⇌ {H2CO3}</p></div><ul><li>Kohlenstoffdioxid löst sich in Wasser, dabei entsteht etwas Kohlensäure.</li><li>Unter <b>Druck</b> und in <b>kaltem</b> Wasser löst sich mehr {CO2} (Sprudelflasche).</li></ul>${exp('SV','Kohlensäure herstellen','Kohlenstoffdioxid in Wasser mit Universalindikator einleiten (oder Sprudel mit Indikator testen): Die Farbe wechselt von Grün nach Gelb-Orange – die Lösung ist schwach sauer.')}<h4>Eigenschaften</h4><ul><li><b>Schwache Säure</b>, pH etwa 4–6.</li><li><b>Unbeständig</b>: zerfällt leicht wieder: {H2CO3} → {H2O} + {CO2}. Beim Öffnen der Flasche (Druck sinkt) und beim Erwärmen perlt das Gas heraus.</li><li>Gibt es nur in wässriger Lösung, nicht als reinen Stoff.</li><li>Salze: <b>Carbonate</b> ({CO3^2-}), z. B. Kalk {CaCO3}, Soda; Hydrogencarbonate wie Natron im Backpulver.</li></ul><h4>Verwendung</h4><ul><li>Mineralwasser, Limonade, Sekt (Erfrischung, prickelt, hemmt Keime)</li><li>Brausepulver und Backpulver: Natron + Säure → {CO2}</li><li>In der Natur: Regenwasser ist durch gelöstes {CO2} leicht sauer und löst Kalk – so entstehen Tropfsteinhöhlen.</li></ul>`,b:[
+ B('Wie entsteht Kohlensäure?',['Kohlenstoffdioxid löst sich in Wasser','Kohle wird in Säure gelegt','Kalk wird erhitzt','Wasserstoff verbrennt'],'{CO2} + {H2O} ⇌ {H2CO3}'),
+ B('Warum sprudelt es, wenn man eine Mineralwasserflasche öffnet?',['Der Druck sinkt, Kohlensäure zerfällt und {CO2} entweicht','Das Wasser beginnt zu kochen','Es entsteht Wasserstoff','Sauerstoff aus der Luft dringt ein'],'Bei niedrigerem Druck kann weniger Gas gelöst bleiben.'),
+ B('Warum schmeckt warmer Sprudel schal?',['In warmem Wasser löst sich weniger {CO2}','Wärme macht die Säure stärker','Wärme erzeugt Salz','Das Wasser verdampft komplett'],'Kohlensäure zerfällt beim Erwärmen in Wasser und Kohlenstoffdioxid.'),
+ B('Wie heißen die Salze der Kohlensäure?',['Carbonate','Sulfate','Chloride','Sulfite'],'Säurerest-Ion {CO3^2-}: Carbonat. Beispiel: Calciumcarbonat (Kalk).'),
+ B('Ist Kohlensäure eine starke oder eine schwache Säure?',['Schwach','Stark','Gar keine Säure','So stark wie Schwefelsäure'],'Sprudel hat nur etwa pH 4–6.'),
+ B('Wofür wird Kohlensäure verwendet?',['Für Mineralwasser und Limonade','Für Autobatterien','Zum Herstellen von PVC','Als Magensäure'],'Sie gibt Getränken das Prickeln.'),
+ B('Universalindikator in frischem Sprudel ist …',['gelb bis orange (schwach sauer)','tiefrot (stark sauer)','grün (neutral)','violett (alkalisch)'],'Kohlensäure ist eine schwache Säure.')
+],g:['eqK','eqK']},
+{id:'schwefel',n:'Schweflige Säure & Schwefelsäure',i:'flask',buch:'S. 226/227',learn:`<p class="f" style="font-size:24px">{H2SO3} und {H2SO4}</p><h4>Herstellung</h4><div class="steps"><span>Schwefel {S}</span><i>+ {O2} →</i><span>Schwefeldioxid {SO2}</span><i>+ {H2O} →</i><span>Schweflige Säure {H2SO3}</span></div><div class="steps"><span>Schwefeldioxid {SO2}</span><i>+ {O2}, Katalysator →</i><span>Schwefeltrioxid {SO3}</span><i>+ {H2O} →</i><span>Schwefelsäure {H2SO4}</span></div><div class="eqs"><p>{S} + {O2} → {SO2}</p><p>{SO2} + {H2O} → {H2SO3}</p><p>2 {SO2} + {O2} → 2 {SO3}</p><p>{SO3} + {H2O} → {H2SO4}</p></div>${exp('LV','Herstellung','Schwefel verbrennt mit blauer Flamme. Es entsteht Schwefeldioxid, ein stechend riechendes, giftiges Gas. In Wasser mit Indikator geleitet färbt es sich rot: schweflige Säure ist entstanden.')}<h4>Eigenschaften der Schwefelsäure</h4><ul><li>farblose, <b>ölige</b> Flüssigkeit, sehr schwer (Dichte 1,84 g/cm³)</li><li><b>starke Säure</b>, stark ätzend</li><li><b>hygroskopisch</b>: zieht Wasser an, sogar aus der Luft</li><li><b>wasserentziehend</b>: verkohlt Zucker, Papier, Holz und Baumwolle</li><li>beim Verdünnen wird es sehr heiß – <b>„Erst das Wasser, dann die Säure …“</b></li></ul>${exp('LV','Eigenschaften','Konzentrierte Schwefelsäure auf Zucker: Es entsteht eine schwarze, aufquellende Kohlenstoffsäule. Ein Tropfen auf Papier färbt es schwarz.')}<h4>Schweflige Säure</h4><ul><li>schwache Säure, riecht stechend nach {SO2}</li><li>wirkt bleichend und konservierend</li></ul><h4>Salze & Verwendung</h4><ul><li>Salze der Schwefelsäure: <b>Sulfate</b> ({SO4^2-}), z. B. Gips {CaSO4}, Kupfersulfat</li><li>Salze der schwefligen Säure: <b>Sulfite</b> ({SO3^2-})</li><li>Schwefelsäure: <b>meistproduzierte Chemikalie</b> – Düngemittel, Autobatterie (Bleiakku), Farbstoffe, Waschmittel, Kunststoffe, Trockenmittel</li><li>Schwefeldioxid/Sulfite: Konservieren von Wein und Trockenobst, Bleichen von Papier</li></ul>`,b:[
+ B('Was entsteht beim Verbrennen von Schwefel?',['Schwefeldioxid {SO2}','Schwefelsäure {H2SO4}','Wasserstoff','Kohlenstoffdioxid'],'{S} + {O2} → {SO2}'),
+ B('Was entsteht, wenn Schwefeldioxid mit Wasser reagiert?',['Schweflige Säure {H2SO3}','Schwefelsäure {H2SO4}','Salzsäure {HCl}','Kohlensäure {H2CO3}'],'{SO2} + {H2O} → {H2SO3}'),
+ B('Aus welchem Oxid entsteht mit Wasser Schwefelsäure?',['Schwefeltrioxid {SO3}','Schwefeldioxid {SO2}','Kohlenstoffdioxid {CO2}','Wasserstoffperoxid'],'{SO3} + {H2O} → {H2SO4}'),
+ B('Konzentrierte Schwefelsäure wird auf Zucker gegeben. Was passiert?',['Der Zucker verkohlt zu einer schwarzen Masse','Der Zucker löst sich farblos auf','Es passiert nichts','Der Zucker wird blau'],'Schwefelsäure entzieht dem Zucker das Wasser, Kohlenstoff bleibt übrig.'),
+ B('Was bedeutet „hygroskopisch“?',['Der Stoff zieht Wasser an','Der Stoff verdunstet schnell','Der Stoff leuchtet','Der Stoff ist magnetisch'],'Schwefelsäure nimmt sogar Wasser aus der Luft auf – sie wird als Trockenmittel genutzt.'),
+ B('Warum muss man beim Verdünnen von Schwefelsäure vorsichtig sein?',['Es wird sehr heiß und kann spritzen','Es entsteht giftiges Chlor','Die Lösung wird alkalisch','Es explodiert sofort'],'„Erst das Wasser, dann die Säure, sonst geschieht das Ungeheure.“'),
+ B('Wofür wird Schwefelsäure verwendet?',['Düngemittel und Autobatterien','Mineralwasser','Zum Würzen von Speisen','Als Magensaft'],'Schwefelsäure ist die meistproduzierte Chemikalie der Welt.'),
+ B('Wie heißen die Salze der Schwefelsäure?',['Sulfate','Sulfite','Carbonate','Chloride'],'Säurerest-Ion {SO4^2-}: Sulfat. Beispiel: Gips {CaSO4}.'),
+ B('Wofür nutzt man Schwefeldioxid bzw. Sulfite?',['Zum Konservieren von Wein und Trockenobst','Zum Füllen von Luftballons','Für Mineralwasser','Zum Entkalken'],'Sie hemmen Keime und verhindern das Braunwerden.'),
+ B('Wie sieht konzentrierte Schwefelsäure aus?',['Farblose, ölige, schwere Flüssigkeit','Gelbes Pulver','Grünes Gas','Weiße Kristalle'],'Dichte 1,84 g/cm³ – fast doppelt so schwer wie Wasser.')
+],g:['eqS','eqS']},
+{id:'salz',n:'Salzsäure',i:'beaker',buch:'S. 222/223 · Üben: 223/1–4',learn:`<p class="f" style="font-size:24px">{HCl}</p><h4>Herstellung</h4><ul><li><b>Chlorwasserstoff</b> ({HCl}) ist ein Gas. Es entsteht aus Wasserstoff und Chlor: {H2} + {Cl2} → 2 {HCl}</li><li>Im Labor auch aus Kochsalz und konzentrierter Schwefelsäure.</li><li>Chlorwasserstoff löst sich <b>extrem gut</b> in Wasser – die Lösung heißt <b>Salzsäure</b>: {HCl} + {H2O} → {H3O^+} + {Cl^-}</li></ul>${exp('LV','Springbrunnenversuch','Ein Kolben voller Chlorwasserstoff-Gas wird mit Wasser (mit Indikator) verbunden. Das Gas löst sich so schnell, dass das Wasser wie ein Springbrunnen in den Kolben schießt und sich rot färbt.')}<h4>Eigenschaften</h4><ul><li>farblose Lösung, <b>starke Säure</b>, ätzend, leitet Strom</li><li>konzentriert (etwa 37 %) riecht sie <b>stechend</b> und „raucht“ an feuchter Luft</li><li>reagiert mit unedlen Metallen ({H2} entsteht) und mit Kalk ({CO2} entsteht)</li><li>Salze: <b>Chloride</b> ({Cl^-}), z. B. Natriumchlorid {NaCl} (Kochsalz), Calciumchlorid, Zinkchlorid</li><li>Nachweis von Chlorid-Ionen: Silbernitrat-Lösung → weißer Niederschlag (Silberchlorid)</li></ul><h4>Verwendung</h4><ul><li><b>Magensaft</b> enthält verdünnte Salzsäure (pH 1–2): tötet Keime und hilft bei der Verdauung von Eiweiß</li><li>Reinigen und Beizen von Metallen (Rost entfernen), Entkalken (WC-Reiniger, Fliesen)</li><li>Herstellung von Kunststoff (PVC), Farbstoffen, Medikamenten, Lebensmitteln (z. B. Gelatine)</li></ul>`,b:[
+ B('Wie heißt das Gas, das in Wasser gelöst Salzsäure ergibt?',['Chlorwasserstoff','Chlor','Wasserstoff','Kohlenstoffdioxid'],'Chlorwasserstoff {HCl} + Wasser → Salzsäure.'),
+ B('Was zeigt der Springbrunnenversuch?',['Chlorwasserstoff löst sich extrem gut in Wasser','Salzsäure ist ein Gas','Wasser ist eine Säure','Chlorwasserstoff ist unlöslich'],'Das Gas löst sich so schnell, dass ein Unterdruck entsteht und Wasser hineinschießt.'),
+ B('Welche Ionen entstehen, wenn Chlorwasserstoff mit Wasser reagiert?',['Oxonium-Ionen und Chlorid-Ionen','Natrium- und Chlorid-Ionen','Sulfat- und Oxonium-Ionen','Gar keine Ionen'],'{HCl} + {H2O} → {H3O^+} + {Cl^-}'),
+ B('Wo kommt Salzsäure in deinem Körper vor?',['Im Magensaft','Im Blut','In den Knochen','In der Lunge'],'Magensaft hat pH 1–2 und tötet Keime aus der Nahrung ab.'),
+ B('Wie heißen die Salze der Salzsäure?',['Chloride','Sulfate','Carbonate','Nitrate'],'Säurerest-Ion {Cl^-}: Chlorid. Kochsalz ist Natriumchlorid {NaCl}.'),
+ B('Wie riecht konzentrierte Salzsäure?',['Stechend','Gar nicht','Süßlich','Nach faulen Eiern'],'Sie gibt Chlorwasserstoff-Gas ab, das an feuchter Luft Nebel bildet („raucht“).'),
+ B('Wofür wird Salzsäure verwendet?',['Zum Reinigen von Metallen und zur Herstellung von PVC','Als Getränkezusatz für Sprudel','In der Autobatterie','Als Dünger'],'Weitere Verwendung: Entkalken, Farbstoffe, Medikamente.'),
+ B('Wie weist man Chlorid-Ionen nach?',['Mit Silbernitrat-Lösung: weißer Niederschlag','Mit der Knallgasprobe','Mit Kalkwasser','Mit dem Glimmspan'],'Es bildet sich schwer lösliches Silberchlorid.')
+],g:['eqC','metal']},
+{id:'herst',n:'Herstellung von Säuren',i:'flame',buch:'Zusammenfassung aus S. 222–227',learn:`<h4>Weg 1: Nichtmetalloxid + Wasser</h4><div class="steps"><span>Nichtmetall</span><i>+ Sauerstoff →</i><span>Nichtmetalloxid</span><i>+ Wasser →</i><span>Säure</span></div><div class="scroll"><table><tr><th>Nichtmetall</th><th>Oxid</th><th>Säure</th></tr><tr><td>Kohlenstoff {C}</td><td>{CO2}</td><td>Kohlensäure {H2CO3}</td></tr><tr><td>Schwefel {S}</td><td>{SO2}</td><td>Schweflige Säure {H2SO3}</td></tr><tr><td>Schwefel {S}</td><td>{SO3}</td><td>Schwefelsäure {H2SO4}</td></tr></table></div><h4>Weg 2: Wasserstoff-Verbindung in Wasser lösen</h4><ul><li>Chlorwasserstoff {HCl} (aus {H2} + {Cl2}) in Wasser lösen → Salzsäure. Diese Säure enthält keinen Sauerstoff.</li></ul><h4>Merke</h4><ul><li><b>Nichtmetalloxide</b> + Wasser → <b>saure</b> Lösungen</li><li><b>Metalloxide</b> + Wasser → <b>alkalische</b> Lösungen (Laugen)</li><li>Allgemein: <span class="f">Nichtmetalloxid + Wasser → Säure</span></li></ul>`,b:[
+ B('Was entsteht, wenn ein Nichtmetalloxid mit Wasser reagiert?',['Eine Säure','Eine Lauge','Ein Metall','Reines Wasser'],'Nichtmetalloxid + Wasser → Säure.'),
+ B('Was entsteht, wenn ein Metalloxid mit Wasser reagiert?',['Eine Lauge (alkalische Lösung)','Eine Säure','Kohlenstoffdioxid','Wasserstoff'],'Metalloxide bilden mit Wasser Laugen – das Gegenstück zu Säuren.'),
+ B('Welche Säure enthält <b>keinen</b> Sauerstoff?',['Salzsäure {HCl}','Schwefelsäure {H2SO4}','Kohlensäure {H2CO3}','Schweflige Säure {H2SO3}'],'Salzsäure entsteht aus Chlorwasserstoff, nicht aus einem Oxid.'),
+ B('In welcher Reihenfolge stellt man Schwefelsäure her?',['Schwefel → {SO2} → {SO3} → {H2SO4}','{H2SO4} → {SO3} → Schwefel','Schwefel → {H2O} → {SO2}','Schwefel → {H2SO3} → {CO2}'],'Verbrennen, weiter oxidieren (Katalysator), dann mit Wasser reagieren lassen.'),
+ B('Welcher Stoff ist ein Nichtmetalloxid?',['{CO2}','{MgO}','{CaO}','{Na2O}'],'Kohlenstoff ist ein Nichtmetall. Magnesium, Calcium und Natrium sind Metalle.')
+],g:['oxide','eqH','oxide']},
+{id:'ionen',n:'Säuren bilden Ionen',i:'ion',buch:'Säurewirkung',learn:`<ul><li>Säuremoleküle reagieren mit <b>Wasser</b>: Sie geben <b>Wasserstoff-Ionen</b> (H<sup>+</sup>) an Wassermoleküle ab.</li><li>Dabei entstehen <b>Oxonium-Ionen {H3O^+}</b> (positiv) und <b>Säurerest-Ionen</b> (negativ).</li></ul><div class="eqs"><p>{HCl} + {H2O} → {H3O^+} + {Cl^-}</p><p>{H2SO4} + 2 {H2O} → 2 {H3O^+} + {SO4^2-}</p><p>{H2CO3} + 2 {H2O} → 2 {H3O^+} + {CO3^2-}</p><p>{H2SO3} + 2 {H2O} → 2 {H3O^+} + {SO3^2-}</p></div><ul><li>Die <b>Oxonium-Ionen</b> haben alle Säuren gemeinsam. Sie sind für die <b>saure Wirkung</b> verantwortlich: Indikatorfarbe, ätzende Wirkung, Reaktion mit Metallen und Kalk.</li><li>Die <b>Säurerest-Ionen</b> sind bei jeder Säure anders.</li><li>Zahl der H-Atome der Säure = Zahl der {H3O^+} = Zahl der negativen Ladungen des Säurerest-Ions.</li><li>Positive und negative Ladungen gleichen sich aus – die Lösung ist insgesamt ungeladen.</li><li>Die frei beweglichen Ionen erklären, warum saure Lösungen den <b>Strom leiten</b>.</li></ul><p><span class="f">Säuren sind Stoffe, die in Wasser Oxonium-Ionen bilden.</span></p>`,b:[
+ B('Welche Ionen haben alle sauren Lösungen gemeinsam?',['Oxonium-Ionen {H3O^+}','Chlorid-Ionen {Cl^-}','Sulfat-Ionen {SO4^2-}','Natrium-Ionen'],'Sie sind für die saure Wirkung verantwortlich.'),
+ B('Was gibt ein Säuremolekül an ein Wassermolekül ab?',['Ein Wasserstoff-Ion (H<sup>+</sup>)','Ein Elektron','Ein Sauerstoffatom','Ein Chloratom'],'So wird aus {H2O} ein {H3O^+}.'),
+ B('Welche Ladung haben Säurerest-Ionen?',['Negativ','Positiv','Keine','Mal so, mal so'],'Die Säure gibt positive H<sup>+</sup> ab, der Rest bleibt negativ.'),
+ B('Warum leiten saure Lösungen den Strom?',['Sie enthalten frei bewegliche Ionen','Sie enthalten Metall','Sie sind flüssig','Sie enthalten Sauerstoff'],'Die Ionen transportieren die Ladung.'),
+ B('Woher kommt die saure Wirkung einer Lösung?',['Von den Oxonium-Ionen','Von den Säurerest-Ionen','Vom Wasser allein','Von gelöstem Sauerstoff'],'Je mehr {H3O^+}, desto saurer.'),
+ B('Ist eine saure Lösung insgesamt elektrisch geladen?',['Nein, positive und negative Ladungen gleichen sich aus','Ja, positiv','Ja, negativ','Nur wenn sie stark ist'],'Für jede positive Ladung gibt es eine negative.')
+],g:['eqI','h3o','ionOf','eqI']},
+{id:'formeln',n:'Säure-Formeln & Säurereste',i:'formula',buch:'Formeln auswendig lernen!',learn:`<div class="scroll"><table><tr><th>Säure</th><th>Formel</th><th>Säurerest-Ion</th><th>Salze</th></tr>${AC.map(a=>`<tr><td>${a[0]}</td><td><b>{${a[1]}}</b></td><td><b>{${a[2]}}</b></td><td>${a[3]}e</td></tr>`).join('')}</table></div><ul><li>Dazu: Wasser <b>{H2O}</b>, Oxonium-Ion <b>{H3O^+}</b></li><li>Zahl der H-Atome = Zahl der negativen Ladungen des Säurerests: {HCl} → {Cl^-}, {H2SO4} → {SO4^2-}.</li><li><b>Sulf<u>at</u></b> hat 4 O ({SO4^2-}), <b>Sulf<u>it</u></b> nur 3 O ({SO3^2-}).</li><li>Die kleine tiefgestellte Zahl gilt für das Atom davor: {H2SO4} = 2 H + 1 S + 4 O = 7 Atome.</li><li>Beispiele für Salze: Natriumchlorid {NaCl}, Calciumcarbonat {CaCO3} (Kalk), Calciumsulfat {CaSO4} (Gips).</li></ul>`,b:[
+ B('Welche Formel hat Wasser?',['{H2O}','{HO2}','{H2O2}','{OH}'],'Zwei Wasserstoffatome, ein Sauerstoffatom.'),
+ B('Welche Formel hat das Oxonium-Ion?',['{H3O^+}','{H2O^-}','{OH^-}','{H3O^2-}'],'Wasser + H<sup>+</sup> = {H3O^+}.')
+],g:['formName','formPick','ionName','ionOf','acidOfIon','atoms','ionCharge'],gm:1},
+{id:'regen',n:'Saurer Regen',i:'cloud',opt:1,buch:'S. 227 · Üben: 1–3 (falls behandelt)',learn:`<h4>Entstehung</h4><div class="steps"><span>Kohle, Öl, Benzin verbrennen</span><i>→</i><span>{SO2} und Stickoxide</span><i>+ Wasser in der Luft →</i><span>schweflige Säure, Schwefelsäure, Salpetersäure</span></div><ul><li>Normaler Regen ist durch gelöstes {CO2} leicht sauer (pH etwa 5,6). <b>Saurer Regen</b> hat einen kleineren pH-Wert, oft 4 bis 5.</li><li>Quellen: Kraftwerke, Heizungen, Industrie, Autos.</li></ul><h4>Folgen</h4><ul><li><b>Waldschäden</b>: Nadeln und Blätter werden geschädigt, Nährstoffe aus dem Boden ausgewaschen, Wurzeln geschädigt</li><li><b>Versauerung von Seen</b>: Fische und Kleinlebewesen sterben</li><li><b>Bauwerke</b> aus Kalkstein, Marmor und Sandstein zerfallen (Säure + Kalk!), Metalle rosten schneller</li><li>Atemwegserkrankungen beim Menschen</li></ul><h4>Gegenmaßnahmen</h4><ul><li><b>Rauchgasentschwefelung</b> in Kraftwerken: {SO2} wird mit Kalk gebunden, es entsteht Gips</li><li><b>Katalysator</b> im Auto, schwefelarmes Heizöl und Benzin</li><li>Energie sparen, erneuerbare Energien nutzen</li><li><b>Kalken</b> von Wäldern und Seen: Kalk neutralisiert die Säure</li></ul>`,b:[
+ B('Welches Gas ist eine Hauptursache für sauren Regen?',['Schwefeldioxid {SO2}','Sauerstoff {O2}','Stickstoff {N2}','Helium'],'{SO2} bildet mit Wasser schweflige Säure und Schwefelsäure.'),
+ B('Woher stammt das Schwefeldioxid in der Luft vor allem?',['Aus der Verbrennung von Kohle und Öl','Aus Bäumen','Aus dem Meer','Aus Kühlschränken'],'Kohle und Öl enthalten Schwefel, der beim Verbrennen zu {SO2} wird.'),
+ B('Welchen pH-Wert hat saurer Regen etwa?',['4 bis 5','7','9 bis 10','12'],'Normaler Regen hat etwa pH 5,6, saurer Regen weniger.'),
+ B('Warum zerfallen alte Marmorfiguren durch sauren Regen?',['Marmor ist Kalk und reagiert mit Säure','Marmor ist ein unedles Metall','Regen ist zu kalt','Marmor löst sich in reinem Wasser'],'Säure + Kalk → Salz + Wasser + Kohlenstoffdioxid.'),
+ B('Was passiert bei der Rauchgasentschwefelung?',['{SO2} wird mit Kalk gebunden, es entsteht Gips','Der Schwefel wird in die Luft geblasen','Die Abgase werden gefärbt','Es entsteht Salzsäure'],'So gelangt viel weniger {SO2} in die Luft.'),
+ B('Warum kalkt man versauerte Wälder?',['Kalk neutralisiert die Säure im Boden','Kalk düngt nur die Blätter','Kalk macht den Regen sauer','Kalk tötet Schädlinge'],'Kalk reagiert mit der Säure und hebt den pH-Wert.'),
+ B('Welche Folge hat saurer Regen für Seen?',['Sie versauern, Fische sterben','Sie werden salziger','Sie frieren schneller zu','Sie werden klarer und gesünder'],'Viele Lebewesen vertragen den niedrigen pH-Wert nicht.')
+],g:['eqS']}
+];
+const TM=Object.fromEntries(T.map(t=>[t.id,t]));
+
+const mk=(tp,useGen)=>{const t=TM[tp];const q=(useGen&&t.g.length)||!t.b.length?G[pick(t.g)]():pick(t.b)();q.topic=tp;return q};
+function roundFor(tp,n=8){const t=TM[tp];const bank=shuf(t.b);const out=[];for(let i=0;i<n;i++){let q;if(t.g.length&&(i%2===1||!bank.length||t.gm&&i%4!==0))q=G[t.g[i%t.g.length]]();else if(bank.length)q=bank.pop()();else break;q.topic=tp;out.push(q)}return shuf(out)}
+
+/* ---------- Quiz ---------- */
+let Q=null,timer=0;
+const BASE={mc:10,num:20,lab:15};
+function start(mode,list,extra={}){clearInterval(timer);Q=Object.assign({mode,list,i:0,pts:0,ok:0,streak:0,best:0,wrong:[],lv0:lvl(S.xp)},extra);if(mode==='blitz'){Q.end=Date.now()+60000;timer=setInterval(tick,200)}vQuiz()}
+function tick(){if(!Q||Q.mode!=='blitz'){clearInterval(timer);return}const left=Math.max(0,Q.end-Date.now());const b=document.getElementById('tb');if(b)b.style.width=(left/600)+'%';const s=document.getElementById('ts');if(s)s.textContent=Math.ceil(left/1000)+' s';if(left<=0){clearInterval(timer);vResult()}}
+function flame(on){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 4 6 7 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 .5 2 1.5 3 2.5 3 0-3 0-5 .5-7Z" fill="${on?'var(--yel)':'none'}" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/></svg>`}
+const labHtml=q=>`<div class="lab">${beaker(q.v,q.ind)}${phbar(q.ind,q.v)}<p class="small" style="text-align:center;margin:8px 0 0"><b style="color:var(--ink);font-size:18px">pH ${q.v}</b> · ${indN(q.ind)}</p></div>`;
+function vQuiz(){
+ const q=Q.list[Q.i];if(!q){vResult();return}
+ const head=Q.mode==='blitz'?`<span id="ts">60 s</span>`:`Frage ${Q.i+1} von ${Q.list.length}`;
+ const prog=Q.mode==='blitz'?`<div class="prog t"><i id="tb" style="width:${Math.max(0,Q.end-Date.now())/600}%"></i></div>`:`<div class="prog"><i style="width:${Q.i/Q.list.length*100}%"></i></div>`;
+ let body='';
+ if(q.t==='mc')body=`<div class="opts${q.so?' so':''}">${q.opts.map((o,i)=>`<button class="opt" data-a="opt:${i}" id="o${i}"${q.so?` aria-label="Farbe ${i+1}"`:''}>${o.h}</button>`).join('')}</div>`;
+ if(q.t==='num')body=`<div class="inrow"><input id="ans" class="num" inputmode="decimal" autocomplete="off" enterkeyhint="done" aria-label="Ergebnis" placeholder="Ergebnis">${q.unit?`<span class="unit">${q.unit}</span>`:''}</div><div class="hint" id="hint"></div>`;
+ if(q.t==='lab')body=`<div id="lw">${labHtml(q)}</div><input type="range" class="rng" id="rg" min="0" max="14" step="1" value="${q.v}" aria-label="pH-Wert einstellen">`;
+ const acts=q.t==='num'?`<button class="btn sec" data-a="hint" id="hb">Tipp</button><button class="btn" data-a="check">Prüfen</button>`:q.t==='lab'?`<button class="btn" data-a="check">Prüfen</button>`:'';
+ const tn=TM[q.topic]?TM[q.topic].n:'';
+ render(`<div class="wrap qwrap"><div class="qhead"><button class="btn ghost" data-a="quit" style="min-height:44px">Beenden</button><span>${head}</span><span class="streak" title="Serie">${flame(Q.streak>1)}${Q.streak>1?Q.streak+'er Serie':''}</span><span class="pts" id="pts">${Q.pts} P</span></div>${prog}<div class="qcard"><div class="small">${tn}</div><div class="qt">${q.q}</div>${q.svg||''}${body}<div class="fb" id="fb"></div></div><div class="act" id="act">${acts}</div></div>`);
+ window.scrollTo(0,0);
+ const inp=document.getElementById('ans');if(inp){inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();A.check()}});inp.focus({preventScroll:true})}
+ const rg=document.getElementById('rg');if(rg)rg.addEventListener('input',()=>{if(q.done)return;q.v=+rg.value;document.getElementById('lw').innerHTML=labHtml(q)});
+}
+function score(q,ok){
+ q.done=1;q.right=ok;let p=0;
+ if(ok){Q.streak++;Q.best=Math.max(Q.best,Q.streak);Q.ok++;p=(q.hinted?BASE[q.t]/2:BASE[q.t])+Math.min(Q.streak-1,5)*2}else{Q.streak=0;Q.wrong.push(q)}
+ Q.pts+=p;S.xp+=p;const a=S.ans[q.topic]||(S.ans[q.topic]=[0,0]);a[0]++;if(ok)a[1]++;save();updateTop();
+ const el=document.getElementById('pts');if(el){el.textContent=Q.pts+' P';el.classList.remove('pop');void el.offsetWidth;if(ok)el.classList.add('pop')}
+ return p;
+}
+function feedback(q,ok,p,right){
+ const fb=document.getElementById('fb');
+ if(Q.mode==='blitz'){setTimeout(next,ok?550:1300);if(!ok){fb.className='fb bad';fb.innerHTML=F(`<b class="big">Leider falsch</b>${right?`<p>Richtig: <b>${right}</b></p>`:''}`)}return}
+ fb.className='fb '+(ok?'ok':'bad');
+ fb.innerHTML=F(`<b class="big">${ok?pick(['Richtig!','Stark!','Genau!','Volltreffer!','Super!'])+' +'+p+' Punkte':'Leider falsch'}</b>${!ok&&right?`<p>Richtig wäre: <b>${right}</b></p>`:''}${q.ex?`<p>${q.ex}</p>`:''}`);
+ document.getElementById('act').innerHTML=`<button class="btn" data-a="next" id="nx">${Q.i+1<Q.list.length?'Weiter':'Auswertung'}</button>`;
+ fb.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function next(){if(!Q||Q.over)return;Q.i++;if(Q.mode==='blitz'&&Q.i>=Q.list.length)Q.list.push(blitzQ());if(Q.i>=Q.list.length)vResult();else vQuiz()}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace(',','.').replace(/[^0-9.\-]/g,'');return s===''?NaN:parseFloat(s)}
+const blitzPool=()=>T.flatMap(t=>t.b.map(f=>[t.id,f])).concat([['formeln',G.formName],['formeln',G.formPick],['formeln',G.ionName],['formeln',G.ionOf],['ph',G.phClass],['ph',G.phMore],['reakt',G.metal],['reakt',G.gasTest],['indik',G.indUI],['indik',G.indRK],['eigen',G.cond],['herst',G.oxide],['ionen',G.eqI],['reakt',G.eqR]]);
+let BP=null;
+function blitzQ(){BP=BP||blitzPool();const e=pick(BP);const q=e[1]();q.topic=e[0];return q}
+const rightOf=q=>q.t==='num'?`${fm(q.ans)}${q.unit?' '+q.unit:''}`:q.t==='lab'?`pH ${q.lo}${q.hi>q.lo?' bis '+q.hi:''}`:q.so?q.ans:q.opts.find(o=>o.ok).h;
+
+/* ---------- Aktionen ---------- */
+const HS={ph:7,ind:'ui',drop:''};
+const heroHtml=()=>`${beaker(HS.ph,HS.ind,HS.drop)}${phbar(HS.ind,HS.ph)}<p class="heronote"><b style="color:#fff;font-size:18px">pH ${HS.ph}</b> · ${klass(HS.ph)} · ${indN(HS.ind)} ist ${cName(HS.ind,HS.ph)}</p>`;
+const hero=()=>{document.getElementById('hw').innerHTML=heroHtml()};
+const A={
+ home:()=>{clearInterval(timer);Q=null;vHome()},
+ topic:id=>vTopic(id),
+ practice:id=>{S.learned[id]=1;save();start('topic',roundFor(id),{topic:id})},
+ blitz:()=>{BP=null;start('blitz',[blitzQ(),blitzQ()])},
+ test:()=>{const ids=shuf(T.filter(t=>!t.opt).map(t=>t.id));const l=[];for(let i=0;i<12;i++)l.push(mk(ids[i%ids.length],i%2===0));start('test',l)},
+ weak:()=>{const sc=T.filter(t=>!t.opt||S.ans[t.id]).map(t=>{const a=S.ans[t.id];return[t.id,a&&a[0]?a[1]/a[0]:-1]}).sort((x,y)=>x[1]-y[1]).slice(0,3).map(x=>x[0]);const l=[];for(let i=0;i<9;i++)l.push(mk(sc[i%3],Math.random()<.5));start('weak',shuf(l),{weakT:sc})},
+ stats:()=>vStats(),
+ formeln:()=>vFormeln(),
+ opt:i=>{const q=Q.list[Q.i];if(q.done)return;const o=q.opts[+i];const ok=o.ok;document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(q.opts[k].ok)b.classList.add('ok');else if(k===+i)b.classList.add('bad')});const p=score(q,ok);feedback(q,ok,p,ok?'':rightOf(q))},
+ check:()=>{const q=Q.list[Q.i];if(!q||q.done)return;
+  if(q.t==='num'){const inp=document.getElementById('ans');const v=parseNum(inp.value);if(isNaN(v)){inp.classList.add('bad');inp.placeholder='Bitte eine Zahl eingeben';inp.focus();return}const ok=Math.abs(v-q.ans)<=Math.max(Math.abs(q.ans)*q.tol,.0051);inp.classList.add(ok?'ok':'bad');inp.disabled=true;q.given=v;const p=score(q,ok);feedback(q,ok,p,rightOf(q))}
+  if(q.t==='lab'){const ok=q.v>=q.lo&&q.v<=q.hi;q.given=q.v;document.getElementById('rg').disabled=true;const p=score(q,ok);feedback(q,ok,p,rightOf(q))}},
+ hint:()=>{const q=Q.list[Q.i];if(q.done)return;q.hinted=1;document.getElementById('hint').innerHTML=F(`<b>Tipp:</b> ${q.hint} <span class="small">(halbe Punkte)</span>`);const hb=document.getElementById('hb');if(hb)hb.disabled=true},
+ next:()=>next(),
+ hacid:()=>{HS.ph=Math.max(0,HS.ph-1);HS.drop='#f5f0dc';hero()},
+ hbase:()=>{HS.ph=Math.min(14,HS.ph+1);HS.drop='#dfe8f5';hero()},
+ hind:()=>{HS.ind=HS.ind==='ui'?'rk':'ui';document.getElementById('hi').textContent=HS.ind==='ui'?'Rotkraut-Saft nehmen':'Universalindikator nehmen';hero()},
+ hreset:()=>{HS.ph=7;HS.drop='';hero()},
+ quit:()=>{if(Q&&Q.list.some(q=>q.done))vResult();else A.home()},
+ again:()=>{const m=Q.mode;if(m==='topic')A.practice(Q.topic);else if(m==='blitz')A.blitz();else if(m==='test')A.test();else A.weak()},
+ reset:()=>{document.getElementById('cf').innerHTML=`<div class="confirm"><p><b>Wirklich alle Punkte und Ergebnisse löschen?</b></p><button class="btn" style="background:var(--bad)" data-a="reset2">Ja, löschen</button> <button class="btn sec" data-a="stats">Abbrechen</button></div>`},
+ reset2:()=>{S=fresh();save();updateTop();vStats()}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const [a,arg]=t.dataset.a.split(':');if(A[a]){e.preventDefault();A[a](arg)}});
+document.addEventListener('keydown',e=>{if(!Q||Q.over||!Q.list[Q.i])return;const q=Q.list[Q.i];if(q.t==='mc'&&!q.done&&/^[1-4]$/.test(e.key)&&document.activeElement.tagName!=='INPUT')A.opt(+e.key-1);else if(q.done&&e.key==='Enter'&&Q.mode!=='blitz'){e.preventDefault();next()}});
+
+/* ---------- Ansichten ---------- */
+const stars=n=>`<span class="stars" aria-label="${n} von 3 Sternen">${[0,1,2].map(i=>`<span class="${i<n?'':'no'}">★</span>`).join('')}</span>`;
+function vHome(){
+ const i=lvl(S.xp),cur=LV[i][0],nx=LV[i+1]?LV[i+1][0]:cur,pc=LV[i+1]?(S.xp-cur)/(nx-cur)*100:100;
+ const tot=T.reduce((s,t)=>s+(S.stars[t.id]||0),0);
+ render(`<section class="band"><div class="bin"><div><h1>Säuren für Klasse 9</h1><p>Alles für die Chemie-Klassenarbeit: Eigenschaften, Indikatoren, pH-Wert, Kohlen-, Schwefel- und Salzsäure, Ionen und Formeln. Lerne ein Thema, übe, sammle Punkte und Sterne.</p><div class="rank"><span class="small" style="color:#e7defa">Rang ${i+1} von ${LV.length}</span><br><b>${LV[i][1]}</b> · ${fm(S.xp)} Punkte<div class="bar"><i style="width:${pc}%"></i></div><span class="small" style="color:#e7defa">${LV[i+1]?`Noch ${fm(nx-S.xp)} Punkte bis „${LV[i+1][1]}“`:'Höchster Rang erreicht!'} · ${tot} von ${T.length*3} Sternen</span></div></div><div class="hero"><div id="hw">${heroHtml()}</div><div class="hbtns"><button class="btn y" data-a="hacid">+ Säure</button><button class="btn y" data-a="hbase">+ Lauge</button><button class="btn sec" data-a="hind" id="hi">${HS.ind==='ui'?'Rotkraut-Saft nehmen':'Universalindikator nehmen'}</button><button class="btn sec" data-a="hreset">Neu</button></div></div></div></section>
+ <div class="wrap"><div class="modes"><button class="mode hot" data-a="blitz">${sv('drop')}<div><b>Blitzrunde</b><span>60 Sekunden, so viele Treffer wie möglich · Rekord ${S.blitz} P</span></div></button><button class="mode" data-a="test">${sv('tubes')}<div><b>Probetest mit Note</b><span>12 gemischte Aufgaben wie in der Klassenarbeit</span></div></button><button class="mode" data-a="weak">${sv('scale')}<div><b>Schwächen üben</b><span>Aufgaben aus deinen schwächsten Themen</span></div></button></div>
+ <h2>Themen</h2><div class="topics">${T.map(t=>{const a=S.ans[t.id];return `<button class="tp" data-a="topic:${t.id}">${sv(t.i)}<b>${t.n}${t.opt?' <span class="small">(falls behandelt)</span>':''}</b><small>${stars(S.stars[t.id]||0)} ${a?Math.round(a[1]/a[0]*100)+' % richtig':'neu'}</small></button>`}).join('')}</div>
+ <div class="links"><button class="btn" data-a="formeln">Spickzettel: Formeln & Nachweise</button><button class="btn sec" data-a="stats">Meine Statistik</button></div></div>`);
+ window.scrollTo(0,0);
+}
+function vTopic(id){
+ const t=TM[id];const a=S.ans[id];
+ render(`<div class="wrap qwrap"><button class="btn ghost" data-a="home">← Übersicht</button><h1 style="font-size:clamp(28px,6vw,40px);margin-top:6px">${t.n}</h1><p class="small">${stars(S.stars[id]||0)} ${a?`${a[1]} von ${a[0]} Aufgaben richtig`:'Noch nicht geübt'}</p><div class="book">Buch: <b>${t.buch}</b></div><div class="learn"><h3>Das musst du wissen</h3>${t.learn}</div><div class="act"><button class="btn y" data-a="practice:${id}">Jetzt üben (8 Aufgaben)</button></div></div>`);
+ window.scrollTo(0,0);
+}
+const noteOf=p=>p>=.92?1:p>=.81?2:p>=.67?3:p>=.5?4:p>=.3?5:6;
+const today=()=>new Date().toLocaleDateString('de-DE');
+function vResult(){
+ clearInterval(timer);Q.over=1;const n=Q.list.filter(q=>q.done).length,pc=n?Q.ok/n:0;let top='',extra='';
+ if(Q.mode==='topic'){const st=pc>=.9?3:pc>=.7?2:pc>=.5?1:0;const old=S.stars[Q.topic]||0;S.stars[Q.topic]=Math.max(old,st);top=`<div>${stars(st)}</div>`;if(st>old)extra=`<div class="lvup">Neuer Sternrekord in „${TM[Q.topic].n}“!</div>`}
+ if(Q.mode==='test'){const no=noteOf(pc);S.tests.unshift({d:today(),p:Math.round(pc*100),n:no,k:Q.ok,of:n});S.tests=S.tests.slice(0,20);top=`<div class="small">Deine Note (geschätzt)</div><div class="note">${no}</div>`}
+ if(Q.mode==='blitz'){const rec=Q.pts>S.blitz;if(rec)S.blitz=Q.pts;top=rec&&Q.pts>0?`<div class="lvup">Neuer Rekord in der Blitzrunde!</div>`:`<p class="small">Dein Rekord: ${S.blitz} Punkte</p>`}
+ const l1=lvl(S.xp);if(l1>Q.lv0)extra+=`<div class="lvup">Aufgestiegen! Neuer Rang: ${LV[l1][1]}</div>`;
+ save();
+ const rv=Q.wrong.map(q=>`<div class="rv"><div>${q.q}</div>${q.svg&&!q.svg.includes('qsym')?q.svg:''}<div class="small">Richtig: <b>${rightOf(q)}</b>${q.given!=null?` · deine Antwort: ${q.t==='lab'?'pH ':''}${fm(q.given)}`:''}</div>${q.ex?`<div class="small">${q.ex}</div>`:''}</div>`).join('');
+ render(`<div class="wrap qwrap"><div class="res">${top}<div class="big">${Q.pts}</div><div>Punkte</div></div>${extra}<div class="kpis"><div class="kpi"><b>${Q.ok} / ${n}</b><span>richtig</span></div><div class="kpi"><b>${Math.round(pc*100)} %</b><span>Trefferquote</span></div><div class="kpi"><b>${Q.best}</b><span>längste Serie</span></div></div>${rv?`<h2>Das schauen wir uns nochmal an</h2>${rv}`:n?'<p><b>Alles richtig – stark!</b></p>':''}<div class="act"><button class="btn sec" data-a="home">Übersicht</button><button class="btn" data-a="again">Nochmal</button></div></div>`);
+ window.scrollTo(0,0);
+}
+function vStats(){
+ const all=Object.values(S.ans).reduce((s,a)=>[s[0]+a[0],s[1]+a[1]],[0,0]);
+ render(`<div class="wrap qwrap"><button class="btn ghost" data-a="home">← Übersicht</button><h1 style="font-size:clamp(28px,6vw,40px);margin-top:6px">Meine Statistik</h1><div class="kpis"><div class="kpi"><b>${fm(S.xp)}</b><span>Punkte gesamt</span></div><div class="kpi"><b>${all[0]}</b><span>Aufgaben gelöst</span></div><div class="kpi"><b>${all[0]?Math.round(all[1]/all[0]*100):0} %</b><span>richtig</span></div><div class="kpi"><b>${S.blitz}</b><span>Blitz-Rekord</span></div></div>
+ <h2>Nach Themen</h2>${T.map(t=>{const a=S.ans[t.id]||[0,0];const p=a[0]?a[1]/a[0]*100:0;return `<div class="row"><span>${t.n}</span><span class="m"><i style="width:${p}%;background:${!a[0]?'var(--line)':p>=75?'var(--ok)':p>=50?'var(--yel)':'var(--bad)'}"></i></span><span>${a[0]?Math.round(p)+' % · '+a[1]+'/'+a[0]:'–'}</span></div>`}).join('')}
+ <h2>Probetests</h2>${S.tests.length?`<div class="scroll"><table><tr><th>Datum</th><th>Richtig</th><th style="text-align:right">Prozent</th><th style="text-align:right">Note</th></tr>${S.tests.map(x=>`<tr><td>${esc(x.d)}</td><td>${x.k} / ${x.of}</td><td style="text-align:right">${x.p} %</td><td style="text-align:right"><b>${x.n}</b></td></tr>`).join('')}</table></div>`:'<p class="small">Noch kein Probetest gemacht.</p>'}
+ <p class="small" style="margin-top:20px">Notenschlüssel (Schätzung): ab 92 % → 1, ab 81 % → 2, ab 67 % → 3, ab 50 % → 4, ab 30 % → 5. Der Probetest lässt „Saurer Regen“ weg. Die Daten bleiben nur auf diesem Gerät.</p><button class="btn sec" data-a="reset">Fortschritt löschen</button><div id="cf"></div></div>`);
+ window.scrollTo(0,0);
+}
+function vFormeln(){
+ const c=(h,b)=>`<div class="learn"><h3>${h}</h3>${b}</div>`;
+ render(`<div class="wrap"><button class="btn ghost" data-a="home">← Übersicht</button><h1 style="font-size:clamp(28px,6vw,40px);margin:6px 0 16px">Spickzettel</h1><div class="fcards">
+ ${c('Säure-Formeln',`<div class="scroll"><table><tr><th>Säure</th><th>Formel</th><th>Säurerest</th></tr>${AC.map(a=>`<tr><td>${a[0]}</td><td><b>{${a[1]}}</b></td><td>{${a[2]}} ${a[3]}</td></tr>`).join('')}</table></div><p>Wasser {H2O} · Oxonium-Ion {H3O^+}</p>`)}
+ ${c('Säuren in Wasser',`<div class="eqs"><p>{HCl} + {H2O} → {H3O^+} + {Cl^-}</p><p>{H2SO4} + 2 {H2O} → 2 {H3O^+} + {SO4^2-}</p><p>{H2CO3} + 2 {H2O} → 2 {H3O^+} + {CO3^2-}</p></div><p class="small">{H3O^+} macht sauer, Ionen leiten den Strom.</p>`)}
+ ${c('Herstellung',`<div class="eqs"><p>{CO2} + {H2O} ⇌ {H2CO3}</p><p>{SO2} + {H2O} → {H2SO3}</p><p>{SO3} + {H2O} → {H2SO4}</p><p>{H2} + {Cl2} → 2 {HCl}</p></div><p class="small">Nichtmetalloxid + Wasser → Säure</p>`)}
+ ${c('Typische Reaktionen',`<p><b>Säure + unedles Metall → Salz + Wasserstoff</b><br>{Zn} + 2 {HCl} → {ZnCl2} + {H2}</p><p><b>Säure + Kalk → Salz + Wasser + Kohlenstoffdioxid</b><br>{CaCO3} + 2 {HCl} → {CaCl2} + {H2O} + {CO2}</p>`)}
+ ${c('Nachweise',`<p>Wasserstoff: <b>Knallgasprobe</b> (pfeift/knallt)<br>Kohlenstoffdioxid: <b>Kalkwasser wird trüb</b><br>Sauerstoff: <b>Glimmspanprobe</b><br>Chlorid-Ionen: <b>Silbernitrat → weißer Niederschlag</b><br>Säure: <b>Indikator</b> (UI rot, Rotkraut rot)</p>`)}
+ ${c('Indikatoren & pH',`${phbar('ui',-1)}<p>Universalindikator: rot – grün – violett<br>Rotkraut-Saft: rot – violett – blau – grün – gelb<br>pH &lt; 7 sauer · 7 neutral · &gt; 7 alkalisch<br>1 pH-Stufe = Faktor 10</p>`)}
+ ${c('Schwefelsäure',`<p>ölig, schwer (1,84 g/cm³), stark ätzend, hygroskopisch, verkohlt Zucker. Verwendung: Dünger, Autobatterie.</p>`)}
+ ${c('Sicherheit',`<p>Schutzbrille tragen!<br><b>„Erst das Wasser, dann die Säure, sonst geschieht das Ungeheure.“</b><br>Spritzer sofort mit viel Wasser abspülen.</p>`)}
+ </div></div>`);
+ window.scrollTo(0,0);
+}
+
+/* ---------- Start ---------- */
+const boot=d=>{if(d&&typeof d.xp==='number')S=Object.assign(fresh(),d);updateTop();vHome()};
+try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}
+if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
