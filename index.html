@@ -2,48 +2,55 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lern-Apps Realschule</title>
-<meta name="theme-color" content="#1b2433">
+<meta name="claude:search" content="Startseite mit drei Lern-Apps für die Realschule: Zelltrainer Biologie 7, Stromtrainer Physik 9 und Säuretrainer Chemie 9. Man tippt eine große, farbige Karte mit gezeichnetem Mikroskop, Glühlampe oder Becherglas an und landet direkt im Trainer mit Übungen, Quiz und Probetest. Kräftige Farbflächen in Blau, Königsblau und Violett, wie ein Startbildschirm einer Lern-App.">
+<meta name="theme-color" content="#14202f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--ink:#121822;--mut:#566273;--card:#f1f4f8;--line:#d9e0ea;--band:#1b2433;--yel:#ffd23f;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1420;--ink:#eaf0f7;--mut:#9aa8bb;--card:#172233;--line:#2a3a52;--band:#0b111b;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{background:var(--band);color:#fff;padding:36px max(20px,env(safe-area-inset-left)) 28px}
-header .in,main{max-width:760px;margin:0 auto}
-h1{font-size:clamp(30px,7vw,44px);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0}
-header p{margin:10px 0 0;color:#c9d3e1}
-main{padding:20px}
-h2{font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:26px 0 10px}
-.grid{display:grid;gap:12px}
-a.app{display:flex;gap:16px;align-items:center;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:14px;padding:16px 18px;transition:transform .12s}
-a.app:hover,a.app:focus-visible{transform:translateY(-2px)}
-.ico{font-size:34px;line-height:1}
-.app b{display:block;font-size:20px;font-weight:800;letter-spacing:-.01em}
-.app span{color:var(--mut);font-size:15px}
-footer{max-width:760px;margin:30px auto;padding:0 20px;color:var(--mut);font-size:14px}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1420);--ink:light-dark(#121822,#eaf0f7);--mut:light-dark(#566273,#9aa8bb);--top:#14202f;--yel:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{background:var(--top);color:#fff;padding:32px 20px 26px}
+header div,main,footer{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(32px,7vw,50px);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1 em{font-style:normal;color:var(--yel)}
+header p{margin:10px 0 0;color:#c7d1df;max-width:60ch}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;padding:20px}
+a.app{display:flex;flex-direction:column;text-decoration:none;color:#fff;background:var(--c);border-radius:20px;overflow:hidden;transition:transform .15s}
+a.app:hover{transform:translateY(-3px)}
+a.app:focus-visible{outline:4px solid var(--yel);outline-offset:3px}
+a.app svg{display:block;width:100%;height:auto;background:var(--d)}
+.txt{padding:16px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.kl{font-size:14px;font-weight:600;color:var(--yel)}
+.app b{font-size:26px;font-weight:800;line-height:1.1}
+.app span.t{color:rgba(255,255,255,.85);font-size:15px}
+.go{margin-top:auto;padding-top:12px;font-weight:800;font-size:17px}
+.go::after{content:" →"}
+footer{padding:4px 20px 32px;color:var(--mut);font-size:14px}
+@media(prefers-reduced-motion:reduce){a.app{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="in">
-<h1>Lern-Apps Realschule</h1>
-<p>Üben, Quiz und Probetest für Baden-Württemberg (Bildungsplan 2016). Antippen und loslegen.</p>
+<header><div>
+<h1>Lern-Apps <em>Realschule</em></h1>
+<p>Erklärungen, Übungen, Quiz und Probetest mit Note. Such dir deinen Trainer aus und leg los.</p>
 </div></header>
 <main>
-<h2>Klasse 7</h2>
-<div class="grid">
-<a class="app" style="--c:#1d5fae" href="zelltrainer/"><div class="ico">🔬</div><div><b>Zelltrainer Bio 7</b><span>Mikroskop, Präparate, Tier- und Pflanzenzelle</span></div></a>
-</div>
-<h2>Klasse 9</h2>
-<div class="grid">
-<a class="app" style="--c:#e0a100" href="stromtrainer/"><div class="ico">⚡</div><div><b>Stromtrainer Physik 9</b><span>Stromkreis, Ohmsches Gesetz, Schaltungen, Leistung</span></div></a>
-<a class="app" style="--c:#c92532" href="saeuretrainer/"><div class="ico">🧪</div><div><b>Säuretrainer Chemie 9</b><span>Säuren, Indikatoren, pH-Wert, saurer Regen</span></div></a>
-</div>
+<a class="app" style="--c:#1d5fae;--d:#123d6b" href="zelltrainer/" data-art="https://claude.ai/artifact/GcDwPWXgQ9RhBXV5ks8cmx">
+<svg viewBox="0 0 320 170" aria-hidden="true"><circle cx="210" cy="85" r="62" fill="#e9f2fb"/><g fill="none" stroke="#7a4fb5" stroke-width="2"><path d="M168 60c20-14 60-14 80 0 12 22 10 52-6 66-22 10-52 10-70-4-12-18-14-44-4-62z" fill="#f3eefb"/><path d="M220 40c30 8 30 82-8 92" stroke="#7fb86b"/></g><circle cx="205" cy="88" r="14" fill="#7a4fb5"/><ellipse cx="180" cy="70" rx="8" ry="4" fill="#4caf50"/><ellipse cx="232" cy="104" rx="8" ry="4" fill="#4caf50"/><ellipse cx="236" cy="70" rx="7" ry="3.5" fill="#f08a24"/><g fill="#fff"><rect x="62" y="132" width="70" height="10" rx="3"/><rect x="72" y="104" width="44" height="6" rx="2"/><path d="M110 40l10 4-18 48-10-4z"/><rect x="88" y="30" width="20" height="14" rx="3" transform="rotate(22 98 37)"/><path d="M118 70c16 10 16 40 0 62h-8c12-20 12-42 0-56z"/><rect x="92" y="88" width="10" height="16"/></g></svg>
+<div class="txt"><span class="kl">Biologie · Klasse 7</span><b>Zelltrainer</b><span class="t">Mikroskop, Präparate, wissenschaftliches Zeichnen, Tier- und Pflanzenzelle, Fotosynthese</span><span class="go">Starten</span></div></a>
+<a class="app" style="--c:#2f55e8;--d:#1d43d8" href="stromtrainer/" data-art="https://claude.ai/artifact/XfgMV7S3vYbthi1t4A9Kz9">
+<svg viewBox="0 0 320 170" aria-hidden="true"><rect x="40" y="40" width="240" height="96" rx="8" fill="none" stroke="#fff" stroke-width="4"/><rect x="70" y="124" width="8" height="24" fill="#fff"/><rect x="86" y="130" width="8" height="12" fill="#fff"/><rect x="60" y="128" width="50" height="16" fill="#1d43d8"/><rect x="72" y="122" width="6" height="28" fill="#fff"/><rect x="86" y="129" width="6" height="14" fill="#fff"/><circle cx="160" cy="40" r="26" fill="#ffd23f"/><circle cx="160" cy="40" r="40" fill="#ffd23f" opacity=".2"/><path d="M150 40l6 8 4-8 4 8 6-8" fill="none" stroke="#1d43d8" stroke-width="3"/><rect x="214" y="122" width="44" height="28" rx="4" fill="#1d43d8" stroke="#fff" stroke-width="3"/><text x="236" y="142" fill="#fff" font-family="Lexend,sans-serif" font-size="16" font-weight="800" text-anchor="middle">A</text><path d="M268 66l-14 24h12l-10 22" fill="none" stroke="#ffd23f" stroke-width="4" stroke-linejoin="round"/></svg>
+<div class="txt"><span class="kl">Physik · Klasse 9</span><b>Stromtrainer</b><span class="t">Stromkreis, Schaltzeichen, Ohmsches Gesetz, Reihen- und Parallelschaltung, Leistung</span><span class="go">Starten</span></div></a>
+<a class="app" style="--c:#6331b8;--d:#4a2391" href="saeuretrainer/" data-art="https://claude.ai/artifact/A5PZ8ASd8KtfkhKnAnb1Ty">
+<svg viewBox="0 0 320 170" aria-hidden="true"><path d="M120 36h80M130 36v28l-34 78c-4 10 2 18 12 18h104c10 0 16-8 12-18l-34-78V36" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M110 104h100l19 42c3 7-1 12-8 12H101c-7 0-11-5-8-12z" fill="#e8425a"/><path d="M110 104h100l6 14H104z" fill="#ff8a6a"/><circle cx="140" cy="128" r="5" fill="#ffd0d6"/><circle cx="170" cy="138" r="4" fill="#ffd0d6"/><circle cx="188" cy="120" r="3" fill="#ffd0d6"/><path d="M160 8c6 8 8 13 8 17a8 8 0 01-16 0c0-4 2-9 8-17z" fill="#ffd23f"/><g font-family="Lexend,sans-serif" font-weight="800" fill="#fff"><text x="240" y="70" font-size="22">pH</text><text x="60" y="80" font-size="18">H⁺</text></g></svg>
+<div class="txt"><span class="kl">Chemie · Klasse 9</span><b>Säuretrainer</b><span class="t">Eigenschaften von Säuren, Indikatoren, pH-Wert, Säure-Formeln, saurer Regen</span><span class="go">Starten</span></div></a>
 </main>
 <footer>Dein Fortschritt wird nur auf diesem Gerät gespeichert.</footer>
+<script>{const h=location.hostname;if(h&&!/github\.io$|localhost|127\.0\.0\.1/.test(h))for(const a of document.querySelectorAll('a[data-art]'))a.href=a.dataset.art}</script>
 </body>
 </html>
