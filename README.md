@@ -1,4 +1,4 @@
-# Lern-Apps Klasse 9 (Realschule Baden-Württemberg)
+# Lern-Apps Realschule Baden-Württemberg
 
 Jede App ist eine einzige Datei `index.html` – im Handy-Browser öffnen, fertig.
 Der Fortschritt wird im Browser (localStorage) gespeichert.
@@ -18,6 +18,15 @@ Themen: Eigenschaften & Leitfähigkeit, Reaktionen mit Kalk & unedlen Metallen, 
 Salzsäure, Herstellung von Säuren, Säuren bilden Ionen, Säure-Formeln & Säurereste, saurer Regen.
 Mit interaktivem Becherglas (Säure/Lauge zutropfen, Indikatorfarbe ändert sich).
 
-## Modi (beide Apps)
+## Zelltrainer Biologie 7 – `zelltrainer/index.html`
+
+Lern- und Übungsapp zu Mikroskop und Zelle (Bildungsplan 2016, Biologie Klasse 7).
+Themen: Das Mikroskop (Bestandteile & Aufgaben), Richtig mikroskopieren (Arbeitsschritte, Gesamtvergrößerung),
+Präparate herstellen (Frischpräparat, Färben, Zeichnen), Tierzelle, Pflanzenzelle, Aufgaben der Zellbestandteile,
+Tier- und Pflanzenzelle vergleichen, Vom Einzeller zum Organismus (falls behandelt).
+Mit virtuellem Mikroskop (Objektiv wechseln, mit dem Feintrieb scharf stellen, Präparate Zwiebelhaut,
+Mundschleimhaut, Wasserpest), Antipp-Aufgaben in Mikroskop- und Zellzeichnungen und Reihenfolge-Aufgaben.
+
+## Modi (alle Apps)
 
 Themen-Übung mit Sternen, Blitzrunde (60 s), Probetest mit Note, Schwächen üben, Statistik, Spickzettel.

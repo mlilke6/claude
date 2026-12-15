@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zelltrainer Bio 7</title>
+<meta name="claude:search" content="Lern- und Übungsapp für Biologie Klasse 7: das Mikroskop und seine Bestandteile, richtig mikroskopieren, Präparate herstellen, Aufbau von Tier- und Pflanzenzellen und die Aufgaben der Zellbestandteile. Man schaut durch ein virtuelles Mikroskop, stellt scharf, tippt Teile in Zeichnungen an, bringt Arbeitsschritte in die richtige Reihenfolge, löst Quizfragen und macht einen Probetest mit Note. Blaues Labor-Design für das Handy, ähnlich einer Quiz- oder Karteikarten-App.">
+<meta name="theme-color" content="#123d6b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for a 12-year-old: bright, quick, game-like but clear
+   IDEA a school microscope: a deep stain-blue band (Methylenblau), a round field of view you focus yourself
+   COLOUR blue band, white ground, yellow accent, cell colours (green chloroplasts, violet nucleus, orange mitochondria), green/red right/wrong
+   TYPE Lexend 800 titles and numbers, Lexend 400 text
+   LAYOUT phone first: sticky score bar, one column, big tap targets, action buttons in thumb reach */
+:root{--bg:#fff;--ink:#121822;--mut:#566273;--card:#eef3f9;--line:#d4dde9;--blue:#1d5fae;--band:#123d6b;--yel:#ffd23f;--ok:#0f7f45;--okbg:#e2f5e9;--bad:#c92532;--badbg:#fde7e9;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1420;--ink:#eaf0f7;--mut:#9aa8bb;--card:#172233;--line:#2a3a52;--blue:#8fbaff;--band:#0b2848;--ok:#4cd98b;--okbg:#10331f;--bad:#ff7a83;--badbg:#3b1820;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1420;--ink:#eaf0f7;--mut:#9aa8bb;--card:#172233;--line:#2a3a52;--blue:#8fbaff;--band:#0b2848;--ok:#4cd98b;--okbg:#10331f;--bad:#ff7a83;--badbg:#3b1820;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,7vw,48px);font-weight:800}
+h2{font-size:24px;font-weight:800;margin:28px 0 12px}
+h3{font-size:18px;font-weight:600}
+p{margin:.5em 0}
+.top{position:sticky;top:0;z-index:9;background:var(--band);color:#fff;display:flex;align-items:center;gap:10px;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid rgba(255,255,255,.15)}
+.brand{background:none;border:0;padding:6px 0;font-weight:800;font-size:18px;color:#fff;display:flex;align-items:center;gap:8px;min-height:44px}
+.brand svg{width:28px;height:28px}
+.tstat{margin-left:auto;text-align:right;font-size:13px;line-height:1.25}
+.tstat b{font-size:18px;font-weight:800;display:block;font-variant-numeric:tabular-nums}
+.band{background:var(--band);color:#fff;padding:20px max(16px,env(safe-area-inset-right)) 26px max(16px,env(safe-area-inset-left))}
+.bin{max-width:980px;margin:0 auto;display:grid;gap:16px 32px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){.bin{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}}
+.band p{color:#dbe8f7}
+.rank{margin-top:16px;background:rgba(255,255,255,.1);border-radius:16px;padding:14px 16px}
+.rank b{font-size:20px}
+.bar{height:10px;border-radius:6px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--yel);border-radius:6px}
+.hero{max-width:420px;width:100%;margin:0 auto}
+.heronote{text-align:center;font-size:15px;color:#dbe8f7;margin:8px 0 0}
+.hbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.hbtns .btn{min-height:46px;padding:10px 14px}
+
+.seg{display:inline-flex;border-radius:14px;overflow:hidden;gap:2px}
+.seg .btn{border-radius:0}
+.view{width:100%;max-width:280px;height:auto;display:block;margin:0 auto}
+.wrap{max-width:980px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.qwrap{max-width:680px}
+.modes{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:4px}
+.mode{border:0;border-radius:16px;padding:16px;text-align:left;min-height:88px;background:var(--card);display:flex;gap:12px;align-items:center}
+.mode b{display:block;font-size:17px}
+.mode span{font-size:14px;color:var(--mut)}
+.mode.hot{background:var(--yel);color:#121822}
+.mode.hot span{color:#3d3820}
+.mode.hot .w{stroke:#121822}
+.mode svg{flex:none;width:44px;height:44px}
+.topics{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.tp{border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:12px 14px;text-align:left;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 12px;align-items:center;min-height:76px}
+.tp:active,.mode:active,.opt:active,.btn:active{transform:scale(.98)}
+.tp .sym{width:56px;height:28px;grid-row:span 2}
+.tp b{font-size:16px;line-height:1.2}
+.tp small{color:var(--mut);font-size:13px}
+.stars{color:var(--yel);letter-spacing:2px;font-size:15px;-webkit-text-stroke:.6px #a98400}
+.stars .no{color:transparent;-webkit-text-stroke:1px var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{border:0;border-radius:14px;min-height:50px;padding:12px 20px;font-weight:600;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.sec{background:var(--card);color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:#2f6fc4;color:#fff}:root:not([data-theme=light]) .btn.sec{background:var(--card);color:var(--ink)}}
+:root[data-theme=dark] .btn{background:#2f6fc4;color:#fff}
+:root[data-theme=dark] .btn.sec{background:var(--card);color:var(--ink)}
+.btn.y,:root[data-theme=dark] .btn.y{background:var(--yel);color:#121822}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.y{background:var(--yel);color:#121822}}
+.btn.ghost,:root[data-theme=dark] .btn.ghost{background:none;color:var(--blue);padding-inline:8px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.ghost{background:none;color:var(--blue)}}
+.btn:disabled{opacity:.5}
+:root:root .hero .btn.sec{background:rgba(255,255,255,.14);color:#fff}
+:root:root .hero .btn.on{background:var(--yel);color:#121822}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.sym{display:block}
+.w{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.dia{display:block;width:100%;height:auto;max-width:300px;margin:12px auto 0}
+.dia.cell{max-width:380px}
+.diabox{background:var(--bg);border-radius:14px;padding:6px 10px 10px;margin-top:12px}
+.pt[data-a]{cursor:pointer}
+.pt[data-a]:hover .f{filter:brightness(1.12)}
+.pt.hl .f{fill:#ffd23f}.pt.hl .s{stroke:#ffd23f;stroke-width:6}
+.pt.ok .f{fill:#33c27a;stroke:#0b5d33;stroke-width:3}.pt.ok .s{stroke:#33c27a;stroke-width:6}
+.pt.bad .f{fill:#ff6b6b}.pt.bad .s{stroke:#ff6b6b;stroke-width:6}
+.mk circle{fill:var(--yel);stroke:#121822;stroke-width:1.5}
+.mk text{font:800 11px Lexend,sans-serif;fill:#121822;text-anchor:middle;dominant-baseline:central}
+.learn{background:var(--card);border-radius:18px;padding:16px 18px;margin-top:14px}
+.learn ul,.learn ol{padding-left:22px;margin:.4em 0}
+.learn li{margin:.35em 0}
+.learn h4{margin:16px 0 4px;font-size:16px}
+.f2{font-weight:800;font-size:19px;color:var(--blue)}
+.exp{background:var(--bg);border-radius:14px;padding:12px 14px;margin:12px 0}
+.tag{display:inline-block;background:var(--yel);color:#121822;border-radius:8px;padding:1px 8px;font-weight:800;font-size:13px;margin-right:6px}
+.num1{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--yel);color:#121822;font-weight:800;font-size:12px;margin-right:6px;vertical-align:1px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.steps span{background:var(--bg);border-radius:10px;padding:7px 11px;font-weight:600}
+.steps i{font-style:normal;color:var(--mut);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.scroll{overflow-x:auto}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px;color:var(--mut)}
+.qhead .pts{margin-left:auto;font-weight:800;color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+.prog{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.prog.t i{background:var(--yel);transition:none}
+.streak{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--ink)}
+.streak svg{width:22px;height:22px}
+.qcard{background:var(--card);border-radius:20px;padding:18px}
+.qt{font-size:19px;font-weight:600;line-height:1.35}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts.so{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{display:block;width:100%;text-align:left;min-height:54px;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font-size:16px;line-height:1.35}
+.opts.so .opt{padding:10px;text-align:center}
+.opts.so .opt svg{width:100%;height:auto;max-height:110px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.ordb{display:flex;gap:10px;align-items:center}
+.onum{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px dashed var(--line);font-weight:800}
+.onum.on{background:var(--blue);border:0;color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .onum.on{background:#2f6fc4}}
+:root[data-theme=dark] .onum.on{background:#2f6fc4}
+.inrow{display:flex;gap:10px;align-items:center;margin-top:16px}
+.num{flex:1;font:600 22px Lexend,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);width:100%}
+.num.ok{border-color:var(--ok)}
+.num.bad{border-color:var(--bad)}
+.unit{font-weight:800;font-size:22px;white-space:nowrap}
+.hint{margin-top:10px;font-size:15px;background:var(--bg);border-radius:12px;padding:10px 12px}
+.hint:empty{display:none}
+.fb{margin-top:14px;border-radius:16px;padding:14px 16px}
+.fb:empty{display:none}
+.fb.ok{background:var(--okbg)}
+.fb.bad{background:var(--badbg)}
+.fb b.big{font-size:18px;display:block}
+.fb.ok b.big{color:var(--ok)}
+.fb.bad b.big{color:var(--bad)}
+.act{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:18px 0 max(12px,env(safe-area-inset-bottom));display:flex;gap:10px}
+.act .btn{flex:1}
+.act .btn.ghost,.act .btn.sec{flex:0 0 auto}
+.small{font-size:14px;color:var(--mut)}
+.big{font-size:clamp(44px,12vw,72px);font-weight:800;line-height:1}
+.res{text-align:center;padding:10px 0}
+.res .stars{font-size:40px;letter-spacing:8px}
+.note{display:inline-grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--yel);color:#121822;font-size:52px;font-weight:800;margin:8px auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px;margin:16px 0}
+.kpi{background:var(--card);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mut)}
+.rv{border-top:1px solid var(--line);padding:12px 0}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row .m{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.row .m i{display:block;height:100%;background:var(--blue)}
+.row span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.fcards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.fcards .learn{margin:0}
+.lvup{background:var(--yel);color:#121822;border-radius:16px;padding:14px;margin:12px 0;font-weight:600}
+.confirm{background:var(--badbg);border-radius:14px;padding:14px;margin-top:10px}
+.yes{color:var(--ok);font-weight:800}.no2{color:var(--mut)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+.pop{animation:pop .35s ease}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}.prog i{transition:none}}
+@media (max-width:600px){.qt{font-size:18px}.qcard{padding:14px;border-radius:16px}table{font-size:14px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="brand" data-a="home" aria-label="Zur Startseite">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 35H32" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M13 4h8l-1 14h-6z" fill="#ffd23f"/><path d="M17 18v4M10 26h14M24 6c8 2 10 10 6 18-1 3-3 6-6 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Zelltrainer
+  </button>
+  <div class="tstat"><span id="tRank">Staubkorn</span><b id="tXp">0 Punkte</b></div>
+</header>
+<div id="app"><div class="wrap"><p>Lädt …</p></div></div>
+<script>
+{
+const app=document.getElementById('app');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fm=(x,d=3)=>Number(x).toLocaleString('de-DE',{maximumFractionDigits:d});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const render=h=>{app.innerHTML=h};
+
+/* ---------- Speicher ---------- */
+const KEY='zelltrainer7_v1';
+const fresh=()=>({xp:0,ans:{},stars:{},blitz:0,tests:[],learned:{}});
+let S=fresh();
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&typeof d.xp==='number')S=Object.assign(fresh(),d)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- Ränge ---------- */
+const LV=[[0,'Staubkorn'],[100,'Mikroskop-Neuling'],[250,'Objektträger-Rookie'],[500,'Deckglas-Profi'],[850,'Schärfe-Künstler'],[1300,'Zellkern-Kenner'],[1900,'Chloroplasten-Checker'],[2700,'Mitochondrien-Meister'],[3700,'Laborleitung'],[5000,'Zell-Legende']];
+const lvl=x=>{let i=0;while(i<LV.length-1&&x>=LV[i+1][0])i++;return i};
+function updateTop(){const i=lvl(S.xp);document.getElementById('tRank').textContent='Rang '+(i+1)+': '+LV[i][1];document.getElementById('tXp').textContent=fm(S.xp)+' Punkte'}
+
+/* ---------- Zeichnungen: Mikroskop, Tierzelle, Pflanzenzelle ---------- */
+const K='stroke="#243042" stroke-width="2" stroke-linejoin="round"';
+const DIA={
+ mik:{vb:'0 0 250 300',cls:'',lbl:'Mikroskop',parts:[
+  ['fuss','Fuß',`<rect class="f" x="30" y="268" width="196" height="22" rx="8" fill="#5b6b80" ${K}/>`,[36,256]],
+  ['stativ','Stativ (Arm)',`<path class="f" d="M160 270H194L197 150Q197 92 138 84H125V106H136Q164 110 164 150Z" fill="#7d8da3" ${K}/>`,[214,120]],
+  ['lampe','Lichtquelle (Lampe)',`<path d="M102 246H118L114 199H106Z" fill="#ffd23f" opacity=".35"/><rect class="f" x="94" y="246" width="32" height="22" rx="3" fill="#3b4656" ${K}/><path d="M100 246a10 7 0 0 1 20 0Z" fill="#ffd23f" ${K}/>`,[74,257]],
+  ['tisch','Objekttisch',`<rect class="f" x="44" y="178" width="128" height="10" rx="2" fill="#5b6b80" ${K}/><rect x="74" y="174" width="72" height="4" fill="#bfe3f5" stroke="#243042" stroke-width="1"/>`,[30,183]],
+  ['klemme','Objektklemmen',`<rect x="48" y="160" width="36" height="18" fill="transparent"/><rect x="134" y="160" width="36" height="18" fill="transparent"/><rect class="f" x="54" y="170" width="26" height="4" rx="2" fill="#3b4656" ${K}/><circle class="f" cx="56" cy="168" r="4" fill="#3b4656" ${K}/><rect class="f" x="138" y="170" width="26" height="4" rx="2" fill="#3b4656" ${K}/><circle class="f" cx="162" cy="168" r="4" fill="#3b4656" ${K}/>`,[66,152]],
+  ['blende','Blende',`<rect x="86" y="189" width="56" height="15" fill="transparent"/><rect class="f" x="92" y="190" width="36" height="9" rx="2" fill="#9aa8ba" ${K}/><rect class="f" x="128" y="193" width="12" height="4" rx="2" fill="#3b4656"/>`,[74,212]],
+  ['tubus','Tubus',`<rect class="f" x="96" y="40" width="28" height="68" fill="#cfd8e3" ${K}/>`,[80,74]],
+  ['revolver','Objektivrevolver',`<path class="f" d="M84 106H136L128 122H92Z" fill="#9aa8ba" ${K}/>`,[148,108]],
+  ['objektiv','Objektiv',`<g transform="rotate(30 110 114)"><rect class="f" x="105" y="120" width="10" height="20" rx="2" fill="#cfd8e3" ${K}/></g><g transform="rotate(-30 110 114)"><rect class="f" x="105" y="120" width="10" height="20" rx="2" fill="#cfd8e3" ${K}/></g><rect class="f" x="103" y="122" width="14" height="30" rx="2" fill="#cfd8e3" ${K}/><rect x="106" y="150" width="8" height="5" fill="#3b4656"/>`,[138,146]],
+  ['okular','Okular',`<rect class="f" x="100" y="14" width="20" height="28" fill="#3b4656" ${K}/><rect class="f" x="96" y="8" width="28" height="9" rx="2" fill="#3b4656" ${K}/>`,[82,22]],
+  ['grob','Grobtrieb',`<circle class="f" cx="180" cy="206" r="16" fill="#3b4656" ${K}/><circle cx="180" cy="206" r="6" fill="#9aa8ba"/>`,[212,196]],
+  ['fein','Feintrieb',`<circle cx="180" cy="242" r="15" fill="transparent"/><circle class="f" cx="180" cy="242" r="9" fill="#3b4656" ${K}/>`,[208,248]]]},
+ tz:{vb:'0 0 260 200',cls:' cell',lbl:'Tierzelle',parts:[
+  ['plasma','Zellplasma',`<path class="f" d="M40 100C40 45 95 22 145 28C200 34 232 70 226 115C220 160 175 182 125 178C70 174 40 150 40 100Z" fill="#fbeec0"/>`,[170,105]],
+  ['membran','Zellmembran',`<path d="M40 100C40 45 95 22 145 28C200 34 232 70 226 115C220 160 175 182 125 178C70 174 40 150 40 100Z" fill="none" stroke="transparent" stroke-width="16" pointer-events="stroke"/><path class="s" d="M40 100C40 45 95 22 145 28C200 34 232 70 226 115C220 160 175 182 125 178C70 174 40 150 40 100Z" fill="none" stroke="#e07b39" stroke-width="4"/>`,[30,60]],
+  ['kern','Zellkern',`<circle class="f" cx="115" cy="98" r="30" fill="#c7b3ee" stroke="#6a45b8" stroke-width="2.5"/><circle cx="121" cy="93" r="8" fill="#6a45b8"/>`,[92,70]],
+  ['mito','Mitochondrien',[[184,66,20],[190,138,-15],[80,146,10]].map(([x,y,r])=>`<g transform="rotate(${r} ${x} ${y})"><ellipse class="f" cx="${x}" cy="${y}" rx="17" ry="8" fill="#f5a25d" stroke="#b8601f" stroke-width="2"/><path d="M${x-11} ${y}l4-4 4 8 4-8 4 8 4-8 3 4" fill="none" stroke="#b8601f" stroke-width="1.4"/></g>`).join(''),[214,150]]]},
+ pz:{vb:'0 0 260 200',cls:' cell',lbl:'Pflanzenzelle',parts:[
+  ['wand','Zellwand',`<rect class="f" x="12" y="12" width="236" height="176" rx="10" fill="#8fbf5a" stroke="#5d8a2c" stroke-width="2"/>`,[20,20]],
+  ['plasma','Zellplasma',`<rect class="f" x="30" y="30" width="200" height="140" rx="6" fill="#f5f6d8"/>`,[66,128]],
+  ['membran','Zellmembran',`<rect x="30" y="30" width="200" height="140" rx="6" fill="none" stroke="transparent" stroke-width="9" pointer-events="stroke"/><rect class="s" x="30" y="30" width="200" height="140" rx="6" fill="none" stroke="#e07b39" stroke-width="3"/>`,[230,142]],
+  ['vakuole','Vakuole',`<rect class="f" x="80" y="48" width="136" height="94" rx="28" fill="#cfe6f7" stroke="#5e9cc9" stroke-width="2"/>`,[148,95]],
+  ['kern','Zellkern',`<circle class="f" cx="54" cy="100" r="18" fill="#c7b3ee" stroke="#6a45b8" stroke-width="2.5"/><circle cx="58" cy="96" r="5" fill="#6a45b8"/>`,[54,100]],
+  ['chloro','Chloroplasten',[[96,39,0],[134,39,0],[172,39,0],[208,39,0],[74,158,0],[112,158,0],[192,158,0],[223,84,90],[223,118,90],[46,140,90]].map(([x,y,r])=>`<ellipse class="f" cx="${x}" cy="${y}" rx="9" ry="5" transform="rotate(${r} ${x} ${y})" fill="#46a546" stroke="#2b6e2b" stroke-width="1.5"/>`).join(''),[134,39]],
+  ['mito','Mitochondrien',[[52,56,30],[152,158,0]].map(([x,y,r])=>`<ellipse class="f" cx="${x}" cy="${y}" rx="9" ry="4.5" transform="rotate(${r} ${x} ${y})" fill="#f5a25d" stroke="#b8601f" stroke-width="1.5"/>`).join(''),[152,158]]]}
+};
+const PN=Object.fromEntries(Object.values(DIA).flatMap(d=>d.parts.map(p=>[p[0],p[1]])));
+/* opts: tap (antippbar), hl (Teil markieren), nums (Nummern zeigen) */
+function dia(kind,o={}){const d=DIA[kind];
+ const g=d.parts.map(([id,n,s])=>`<g class="pt${o.hl===id?' hl':''}" data-p="${id}"${o.tap?` data-a="tap:${id}" role="button" aria-label="${n}"`:''}>${s}</g>`).join('');
+ const nums=o.nums?d.parts.map(([id,n,s,[x,y]],i)=>`<g class="mk"><circle cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y}">${i+1}</text></g>`).join(''):'';
+ return `<svg class="dia${d.cls}" viewBox="${d.vb}" role="img" aria-label="${d.lbl}${o.hl?', ein Teil ist gelb markiert':''}">${g}${nums}</svg>`}
+const legend=kind=>`<ol class="small" style="columns:2;column-gap:20px;margin-top:8px">${DIA[kind].parts.map(p=>`<li>${p[1]}</li>`).join('')}</ol>`;
+
+/* ---------- Blick durchs Mikroskop: Präparate ---------- */
+const rnd=s=>()=>(s=s*16807%2147483647)/2147483647;
+const SPN={zw:'Zwiebelhaut',ms:'Mundschleimhaut',wp:'Wasserpest-Blatt'};
+const SPBG={zw:'#f8f1dc',ms:'#eef4fb',wp:'#eef6e2'};
+const SP={
+ zw:(()=>{const r=rnd(7);let s='';for(let y=-120;y<320;y+=15){const o=r()*40;for(let x=-140+o;x<340;x+=44){const w=40+r()*6;s+=`<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="15" rx="2" fill="#f4e7c5" stroke="#9b7b45" stroke-width="1.6"/><ellipse cx="${(x+8+r()*24).toFixed(1)}" cy="${(y+5+r()*5).toFixed(1)}" rx="3.6" ry="2.8" fill="#8a6aa8"/>`}}return s})(),
+ ms:(()=>{const r=rnd(11);let s='';for(let i=0;i<70;i++){const cx=-60+r()*320,cy=-60+r()*320,R=13+r()*5;let p='';for(let k=0;k<8;k++){const a=k/8*Math.PI*2+r()*.3,rr=R*(.8+r()*.35);p+=(k?'L':'M')+(cx+Math.cos(a)*rr).toFixed(1)+' '+(cy+Math.sin(a)*rr).toFixed(1)}s+=`<path d="${p}Z" fill="#a9c8ee" fill-opacity=".6" stroke="#4d7fc4" stroke-width="1.2"/><circle cx="${(cx+r()*4-2).toFixed(1)}" cy="${(cy+r()*4-2).toFixed(1)}" r="2.6" fill="#24418f"/>`}return s})(),
+ wp:(()=>{const r=rnd(5);let s='';for(let y=-120;y<320;y+=16){const o=r()*30;for(let x=-140+o;x<340;x+=32){s+=`<rect x="${x.toFixed(1)}" y="${y}" width="32" height="16" rx="2" fill="#e3f1cf" stroke="#6c8f3a" stroke-width="1.5"/>`;for(let k=0;k<7;k++){const t=r();const cx=k<3?x+5+k*10+r()*2:k<6?x+5+(k-3)*10+r()*2:x+28;const cy=k<3?y+3.5:k<6?y+12.5:y+8;s+=`<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${k===6?1.6:2.6}" ry="${k===6?2.6:1.6}" fill="#3c9a3c"/>`}}}return s})()};
+const ZS={4:1,10:2,40:4.5};
+let vid=0;
+function view(sp,obj,blur,light=1){const id='v'+(++vid);const z=ZS[obj];return `<svg class="view" viewBox="0 0 200 200" role="img" aria-label="Blick durchs Mikroskop: ${SPN[sp]}, ${10*obj}-fach${blur>0?', unscharf':''}"><defs><clipPath id="c${id}"><circle cx="100" cy="100" r="92"/></clipPath><filter id="f${id}" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${blur}"/></filter></defs><circle cx="100" cy="100" r="99" fill="#05080d"/><g clip-path="url(#c${id})"><rect width="200" height="200" fill="${SPBG[sp]}"/><g filter="url(#f${id})"><g transform="translate(100 100) scale(${z}) translate(-100 -100)">${SP[sp]}</g></g>${light?'':'<rect width="200" height="200" fill="#05080d" opacity=".93"/>'}<circle cx="100" cy="100" r="92" fill="none" stroke="#05080d" stroke-opacity=".35" stroke-width="14"/></g></svg>`}
+
+/* ---------- Symbole für Themen ---------- */
+const IC={
+ mic:'<path class="w" d="M30 46H70M44 8h10l-1 18h-8zM49 26v5M38 34h24M58 10c10 3 13 14 8 24-1 4-4 8-8 10"/>',
+ knob:'<circle cx="50" cy="25" r="17" fill="#ffd23f"/><circle class="w" cx="50" cy="25" r="17"/><circle class="w" cx="50" cy="25" r="6"/><path class="w" d="M18 25h-12M82 25h12"/>',
+ slide:'<rect x="14" y="18" width="72" height="16" rx="2" fill="#bfe3f5"/><rect class="w" x="14" y="18" width="72" height="16" rx="2"/><rect class="w" x="38" y="14" width="24" height="24" rx="1"/><circle cx="50" cy="26" r="5" fill="#46a546"/>',
+ tz:'<path d="M28 25C28 10 42 5 54 6C70 7 78 16 76 28C74 40 62 45 50 44C36 43 28 36 28 25Z" fill="#fbeec0" stroke="#e07b39" stroke-width="2.5"/><circle cx="50" cy="25" r="8" fill="#c7b3ee" stroke="#6a45b8" stroke-width="2"/>',
+ pz:'<rect x="26" y="5" width="48" height="40" rx="4" fill="#8fbf5a" stroke="#5d8a2c" stroke-width="2"/><rect x="31" y="10" width="38" height="30" rx="3" fill="#f5f6d8"/><rect x="40" y="14" width="26" height="20" rx="7" fill="#cfe6f7"/><ellipse cx="36" cy="36" rx="3.5" ry="2" fill="#46a546"/><ellipse cx="58" cy="37" rx="3.5" ry="2" fill="#46a546"/>',
+ mito:'<ellipse cx="50" cy="25" rx="30" ry="14" fill="#f5a25d" stroke="#b8601f" stroke-width="2.5"/><path d="M28 25l6-7 6 14 6-14 6 14 6-14 6 14 6-7" fill="none" stroke="#b8601f" stroke-width="2"/>',
+ vs:'<path d="M14 25C14 12 26 6 36 7C46 8 50 16 48 26C46 36 38 42 30 41C20 40 14 34 14 25Z" fill="#fbeec0" stroke="#e07b39" stroke-width="2.2"/><rect x="56" y="7" width="32" height="36" rx="3" fill="#8fbf5a" stroke="#5d8a2c" stroke-width="2"/><rect x="60" y="11" width="24" height="28" rx="2" fill="#f5f6d8"/>',
+ lens:'<circle cx="38" cy="22" r="14" fill="#cfe6f7"/><circle class="w" cx="38" cy="22" r="14"/><path class="w" d="M48 32l14 12"/><text x="76" y="30" style="font:800 15px Lexend,sans-serif;fill:var(--ink);text-anchor:middle">×</text>',
+ levels:'<circle cx="18" cy="25" r="6" fill="#c7b3ee" stroke="#6a45b8" stroke-width="2"/><path class="w" d="M28 25h6"/><rect x="38" y="15" width="20" height="20" rx="4" fill="#fbeec0" stroke="#e07b39" stroke-width="2"/><path class="w" d="M62 25h6"/><path d="M72 13c12 0 18 6 18 12s-6 12-18 12c-6 0-4-24 0-24Z" fill="#f2a7a7" stroke="#b44" stroke-width="2"/>'
+};
+const sv=(k,c='')=>`<svg class="sym ${c}" viewBox="0 0 100 50" aria-hidden="true">${IC[k]}</svg>`;
+
+/* ---------- Fachdaten ---------- */
+const MF={ // Mikroskop-Teil: Aufgabe
+ okular:'Linse, durch die man hineinschaut. Sie vergrößert das Bild noch einmal (meist 10-fach).',
+ tubus:'Rohr, das Okular und Objektiv verbindet. Das Licht geht hindurch.',
+ revolver:'Drehbare Scheibe. Damit wechselt man das Objektiv.',
+ objektiv:'Linse dicht über dem Präparat. Sie erzeugt das erste vergrößerte Bild (z. B. 4-, 10- oder 40-fach).',
+ tisch:'Auf ihm liegt der Objektträger mit dem Präparat. Durch ein Loch in der Mitte kommt das Licht.',
+ klemme:'Halten den Objektträger auf dem Objekttisch fest.',
+ blende:'Regelt, wie viel Licht durch das Präparat fällt. So stellt man Helligkeit und Kontrast ein.',
+ lampe:'Beleuchtet das Präparat von unten.',
+ grob:'Großes Rad. Verstellt den Abstand zwischen Objektiv und Präparat stark: grob scharf stellen.',
+ fein:'Kleines Rad. Verstellt den Abstand nur ganz wenig: genau scharf stellen.',
+ stativ:'Tragender Arm, verbindet alle Teile. Hier fasst man das Mikroskop beim Tragen an.',
+ fuss:'Schwerer Sockel, sorgt dafür, dass das Mikroskop sicher steht.'};
+const MQ={ // kurze Aufgabe für "Welches Teil …?"
+ okular:'durch das du hineinschaust',revolver:'mit dem du das Objektiv wechselst',objektiv:'das dicht über dem Präparat das erste vergrößerte Bild erzeugt',tisch:'auf das du den Objektträger legst',klemme:'die den Objektträger festhalten',blende:'mit dem du die Lichtmenge regelst',lampe:'das das Präparat von unten beleuchtet',grob:'mit dem du grob scharf stellst',fein:'mit dem du genau scharf stellst',fuss:'das für sicheren Stand sorgt',tubus:'das Okular und Objektiv als Rohr verbindet',stativ:'an dem du das Mikroskop beim Tragen anfasst'};
+const ZB=[ // id, Name, Aufgabe (kurz), Tier, Pflanze, ausführlich
+ ['membran','Zellmembran','grenzt die Zelle ab und regelt, welche Stoffe hinein- und hinausgelangen',1,1,'Dünne Haut um das Zellplasma. Sie trennt die Zelle von ihrer Umgebung und kontrolliert den Stoffaustausch.'],
+ ['plasma','Zellplasma','füllt die Zelle aus; hier laufen viele Lebensvorgänge ab',1,1,'Zähflüssige Masse, die größtenteils aus Wasser besteht. Darin liegen die anderen Zellbestandteile.'],
+ ['kern','Zellkern','steuert alle Vorgänge in der Zelle und enthält die Erbinformation',1,1,'Die „Steuerzentrale“. Er enthält die Erbinformation und ist für die Zellteilung wichtig.'],
+ ['mito','Mitochondrien','gewinnen Energie aus Nährstoffen (Zellatmung)',1,1,'Die „Kraftwerke der Zelle“. Mithilfe von Sauerstoff setzen sie die Energie aus Traubenzucker frei. Im Schulmikroskop sind sie kaum zu sehen.'],
+ ['wand','Zellwand','gibt der Pflanzenzelle Festigkeit und Form und schützt sie',0,1,'Feste Hülle aus Cellulose außen um die Zellmembran. Sie ist für Wasser und gelöste Stoffe durchlässig.'],
+ ['vakuole','Vakuole','speichert Zellsaft und sorgt durch ihren Innendruck für Festigkeit',0,1,'Großer, mit Zellsaft gefüllter Raum (Wasser mit gelösten Stoffen, manchmal Farbstoffen). Verliert sie Wasser, welkt die Pflanze.'],
+ ['chloro','Chloroplasten','betreiben Fotosynthese: stellen mit Lichtenergie Traubenzucker her',0,1,'Grüne Körperchen mit Blattgrün (Chlorophyll). Mit Lichtenergie bauen sie aus Kohlenstoffdioxid und Wasser Traubenzucker auf, dabei entsteht Sauerstoff. Nur in grünen Pflanzenteilen.']];
+const ART={membran:'die',plasma:'das',kern:'der',mito:'die',wand:'die',vakuole:'die',chloro:'die'};
+const ZM=Object.fromEntries(ZB.map(z=>[z[0],z]));
+const ORD={
+ mik:['Präparat auf den Objekttisch legen und mit den Klemmen festmachen','Kleinstes Objektiv: von der Seite schauen und es mit dem Grobtrieb dicht ans Präparat bringen','Durchs Okular schauen und mit dem Grobtrieb langsam scharf stellen (Abstand vergrößern)','Mit dem Feintrieb genau scharf stellen','Nächstgrößeres Objektiv einschwenken und nur mit dem Feintrieb nachstellen'],
+ prep:['Einen Wassertropfen auf den sauberen Objektträger geben','Das Zwiebelhäutchen mit der Pinzette in den Tropfen legen','Das Deckglas schräg ansetzen und langsam absenken','Überstehendes Wasser mit Filterpapier absaugen','Das Präparat zuerst mit dem kleinsten Objektiv betrachten'],
+ ebene:['Zelle','Gewebe','Organ','Organsystem','Organismus']};
+
+/* ---------- Aufgaben-Bausteine ---------- */
+const mc=(q,o,ex,svg='')=>({t:'mc',q,svg,opts:shuf(o.map((h,i)=>({h,ok:i===0}))),ex});
+const nu=(q,ans,unit,ex,hint,svg='',tol=0)=>({t:'num',q,ans,unit,ex,hint,svg,tol});
+const B=(q,o,ex='',svg)=>()=>mc(q,o,ex,svg?svg():'');
+const box=h=>`<div class="diabox">${h}</div>`;
+const others=(arr,x,n=3)=>shuf(arr.filter(y=>y!==x)).slice(0,n);
+
+/* ---------- Generatoren ---------- */
+const MIDS=DIA.mik.parts.map(p=>p[0]);
+const cellIds=k=>DIA[k].parts.map(p=>p[0]);
+const tapQ=(kind,id,txt,ex)=>({t:'tap',kind,part:id,q:txt,ex});
+const G={
+ tapMik:()=>{const id=pick(MIDS);return tapQ('mik',id,`Tippe im Bild auf: <b>${PN[id]}</b>`,`${PN[id]}: ${MF[id]}`)},
+ tapMikFn:()=>{const id=pick(Object.keys(MQ));return tapQ('mik',id,id==='klemme'?'Tippe auf die Teile, die den Objektträger festhalten.':`Tippe auf das Teil, ${MQ[id]}.`,`Das ist ${id==='klemme'?'die Objektklemme':PN[id]}. ${MF[id]}`)},
+ nameMik:()=>{const id=pick(MIDS);return mc('Wie heißt das gelb markierte Teil?',[PN[id],...others(MIDS,id).map(x=>PN[x])],`${PN[id]}: ${MF[id]}`,box(dia('mik',{hl:id})))},
+ fnMik:()=>{const id=pick(MIDS);return mc(`Welche Aufgabe hat: <b>${PN[id]}</b>?`,[MF[id],...others(MIDS,id).map(x=>MF[x])],`${PN[id]}: ${MF[id]}`)},
+ tapTZ:()=>{const id=pick(cellIds('tz'));return tapQ('tz',id,`Tippe in der <b>Tierzelle</b> auf: <b>${PN[id]}</b>`,`${PN[id]}: ${ZM[id][5]}`)},
+ tapPZ:()=>{const id=pick(cellIds('pz'));return tapQ('pz',id,`Tippe in der <b>Pflanzenzelle</b> auf: <b>${PN[id]}</b>`,`${PN[id]}: ${ZM[id][5]}`)},
+ nameTZ:()=>{const ids=cellIds('tz'),id=pick(ids);return mc('Wie heißt der gelb markierte Teil der Tierzelle?',[PN[id],...others(ZB.map(z=>z[0]),id).map(x=>PN[x])],`${PN[id]}: ${ZM[id][5]}`,box(dia('tz',{hl:id})))},
+ namePZ:()=>{const ids=cellIds('pz'),id=pick(ids);return mc('Wie heißt der gelb markierte Teil der Pflanzenzelle?',[PN[id],...others(ids,id).map(x=>PN[x])],`${PN[id]}: ${ZM[id][5]}`,box(dia('pz',{hl:id})))},
+ fnZelle:()=>{const z=pick(ZB);const pl=z[0]==='mito'||z[0]==='chloro';return mc(`Welche Aufgabe ${pl?'haben':'hat'} <b>${ART[z[0]]} ${z[1]}</b>?`,[z[2],...others(ZB,z).map(x=>x[2])],`${z[1]}: ${z[5]}`)},
+ partOfFn:()=>{const z=pick(ZB);return mc(`Welcher Zellbestandteil <b>${z[2]}</b>?`,[z[1],...others(ZB,z).map(x=>x[1])],`${z[1]}: ${z[5]}`)},
+ tapFn:()=>{const k=pick(['tz','pz']);const id=pick(cellIds(k));return tapQ(k,id,`Welcher Zellbestandteil <b>${ZM[id][2]}</b>? Tippe ihn an.`,`${ZM[id][1]}: ${ZM[id][5]}`)},
+ where:()=>{const z=pick(ZB);const P='Nur in Pflanzenzellen',T2='Nur in Tierzellen',Bo='In Tier- und Pflanzenzellen';const r=z[3]?Bo:P;return mc(`Wo ${z[0]==='mito'||z[0]==='chloro'?'kommen':'kommt'} ${z[0]==='vakuole'?'eine große <b>Vakuole</b>':ART[z[0]]+' <b>'+z[1]+'</b>'} vor?`,[r,...[P,T2,Bo].filter(x=>x!==r),'In keiner Zelle'],z[3]?`${z[1]}: Das haben Tier- und Pflanzenzellen gemeinsam.`:`${z[1]}: Das gibt es nur bei Pflanzenzellen, Tierzellen haben ${z[0]==='vakuole'?'keine große Vakuole':'keine '+z[1]}.`)},
+ whichCell:()=>{const k=pick(['tz','pz']);return mc('Ist das eine Tierzelle oder eine Pflanzenzelle?',k==='tz'?['Tierzelle','Pflanzenzelle','Das kann man nicht erkennen']:['Pflanzenzelle','Tierzelle','Das kann man nicht erkennen'],k==='tz'?'Keine Zellwand, keine große Vakuole, keine Chloroplasten: eine Tierzelle.':'Zellwand, große Vakuole und Chloroplasten: eine Pflanzenzelle.',box(dia(k)))},
+ vergr:()=>{const ok=pick([10,10,10,5,15]),ob=pick([4,10,40]);return nu(`Okular <b>${ok}×</b>, Objektiv <b>${ob}×</b>. Wie stark vergrößert das Mikroskop insgesamt?`,ok*ob,'-fach',`${ok} · ${ob} = <b>${ok*ob}</b>-fach.`,'Gesamtvergrößerung = Okular-Vergrößerung · Objektiv-Vergrößerung.')},
+ vergrObj:()=>{const ok=pick([10,5]),ob=pick([4,10,40]);return nu(`Das Mikroskop vergrößert <b>${ok*ob}-fach</b>, das Okular <b>${ok}-fach</b>. Wie stark vergrößert das Objektiv?`,ob,'-fach',`${ok*ob} : ${ok} = <b>${ob}</b>.`,'Teile die Gesamtvergrößerung durch die Okular-Vergrößerung.')},
+ groesse:()=>{const [s,v]=pick([[0.05,100],[0.05,400],[0.02,400],[0.1,40],[0.1,100],[0.2,40],[0.25,40],[0.03,100]]);const a=Math.round(s*v*1000)/1000;return nu(`Eine Zelle ist <b>${fm(s)} mm</b> groß. Wie groß erscheint sie bei <b>${v}-facher</b> Vergrößerung?`,a,'mm',`${fm(s)} mm · ${v} = <b>${fm(a)} mm</b>.`,'Multipliziere die echte Größe mit der Vergrößerung.','',0.001)},
+ ordMik:()=>({t:'ord',key:'mik',q:'Bringe die Schritte beim <b>Mikroskopieren</b> in die richtige Reihenfolge. Tippe sie nacheinander an.',ex:'Immer mit dem kleinsten Objektiv anfangen und beim Annähern von der Seite schauen, damit das Objektiv das Präparat nicht zerdrückt.'}),
+ ordPrep:()=>({t:'ord',key:'prep',q:'Bringe die Schritte für ein <b>Frischpräparat</b> der Zwiebelhaut in die richtige Reihenfolge.',ex:'Das Deckglas schräg aufsetzen und langsam absenken – so entstehen kaum Luftblasen.'}),
+ ordEbene:()=>({t:'ord',key:'ebene',q:'Ordne von <b>klein nach groß</b>. Tippe in der richtigen Reihenfolge.',ex:'Viele gleichartige Zellen bilden ein Gewebe, mehrere Gewebe ein Organ, mehrere Organe ein Organsystem und alle zusammen den Organismus.'}),
+ spec:()=>{const k=pick(Object.keys(SPN));const ex={zw:'Lange, rechteckige Zellen mit Zellwand, aber ohne Chloroplasten: Zwiebelhaut.',ms:'Flache, unregelmäßig geformte Zellen ohne Zellwand, blau gefärbt: Mundschleimhaut.',wp:'Rechteckige Zellen mit vielen grünen Chloroplasten: Wasserpest-Blatt.'}[k];return mc('Welches Präparat siehst du im Mikroskop?',[SPN[k],...Object.keys(SPN).filter(x=>x!==k).map(x=>SPN[x]),'Kork'],ex,`<div class="diabox">${view(k,10,0)}</div>`)}
+};
+
+/* ---------- Themen ---------- */
+const exp=(t,h,b)=>`<div class="exp"><span class="tag">${t}</span><b>${h}</b><br>${b}</div>`;
+const T=[
+{id:'mikro',n:'Das Mikroskop',i:'mic',buch:'Bestandteile und ihre Aufgaben',learn:()=>`<p>Mit dem <b>Lichtmikroskop</b> kann man Dinge sehen, die für das bloße Auge zu klein sind – zum Beispiel Zellen. Das Licht kommt von unten, geht durch das dünne Präparat und dann durch zwei Linsen: das <b>Objektiv</b> und das <b>Okular</b>.</p><div class="diabox">${dia('mik',{nums:1})}</div><div class="scroll"><table><tr><th>Teil</th><th>Aufgabe</th></tr>${DIA.mik.parts.map((p,i)=>`<tr><td><span class="num1">${i+1}</span><b>${p[1]}</b></td><td>${MF[p[0]]}</td></tr>`).join('')}</table></div><h4>Optische und mechanische Teile</h4><ul><li><b>Optische Teile</b> (Licht und Linsen): Okular, Objektiv, Lichtquelle, Blende. Manche Mikroskope haben unter dem Tisch noch einen <b>Kondensor</b>, der das Licht bündelt.</li><li><b>Mechanische Teile</b> (Halt und Bewegung): Fuß, Stativ, Tubus, Objektivrevolver, Objekttisch, Klemmen, Grob- und Feintrieb.</li></ul>`,b:[
+ B('Wie heißt die Linse, durch die du ins Mikroskop schaust?',['Okular','Objektiv','Blende','Tubus'],'Das Okular sitzt oben am Tubus, direkt am Auge.'),
+ B('Wie heißt die Linse, die dicht über dem Präparat sitzt?',['Objektiv','Okular','Kondensor','Feintrieb'],'Das Objektiv ist dem Objekt (Präparat) zugewandt.'),
+ B('Mit welchem Teil wechselst du zwischen den Objektiven?',['Objektivrevolver','Grobtrieb','Blende','Objektklemme'],'Der Revolver ist eine drehbare Scheibe mit mehreren Objektiven.'),
+ B('Wozu dient die Blende?',['Sie regelt, wie viel Licht durch das Präparat fällt','Sie stellt das Bild scharf','Sie hält den Objektträger fest','Sie vergrößert das Bild'],'Mit weniger Licht sieht man oft mehr Kontrast.'),
+ B('Was ist der Unterschied zwischen Grobtrieb und Feintrieb?',['Der Grobtrieb verstellt den Abstand stark, der Feintrieb nur ganz wenig','Der Feintrieb ist für das Licht, der Grobtrieb für das Bild','Es gibt keinen Unterschied','Der Grobtrieb vergrößert, der Feintrieb verkleinert'],'Erst grob, dann fein scharf stellen.'),
+ B('Welches Teil gehört <b>nicht</b> zu den optischen Teilen?',['Objekttisch','Okular','Objektiv','Lichtquelle'],'Optische Teile haben mit Licht und Linsen zu tun.'),
+ B('Wo fasst du das Mikroskop beim Tragen an?',['Mit einer Hand am Stativ, mit der anderen unter dem Fuß','Nur am Okular','Am Objekttisch','Am Objektivrevolver'],'Immer mit beiden Händen tragen und aufrecht halten.')
+],g:['tapMik','nameMik','fnMik','tapMikFn']},
+{id:'bedien',n:'Richtig mikroskopieren',i:'knob',buch:'Arbeitsschritte, Vergrößerung, Regeln',learn:()=>`<h4>So gehst du vor</h4><ol><li>Mikroskop mit beiden Händen tragen (Stativ und Fuß), Lampe einschalten.</li><li><b>Kleinstes Objektiv</b> einschwenken.</li>${ORD.mik.map(s=>`<li>${s}</li>`).join('')}</ol>${exp('Tipp','Warum von der Seite schauen?','Wenn du beim Annähern durchs Okular schaust, siehst du nicht, wie nah das Objektiv ist. Es kann das Deckglas zerdrücken und die Linse beschädigen.')}<h4>Gesamtvergrößerung</h4><p><span class="f2">Gesamtvergrößerung = Okular · Objektiv</span></p><div class="scroll"><table><tr><th>Okular</th><th>Objektiv</th><th>Gesamt</th></tr>${[4,10,40].map(o=>`<tr><td>10×</td><td>${o}×</td><td><b>${10*o}-fach</b></td></tr>`).join('')}</table></div><p>Ein Schulmikroskop vergrößert meist bis 400-fach. Je stärker die Vergrößerung, desto <b>kleiner der Ausschnitt</b> und desto <b>dunkler</b> das Bild.</p><h4>Das Bild steht Kopf</h4><p>Im Mikroskop ist das Bild <b>um 180° gedreht</b>: oben und unten sowie links und rechts sind vertauscht. Schiebst du den Objektträger nach rechts, wandert das Bild nach links.</p><h4>Regeln</h4><ul><li>Linsen nicht mit den Fingern berühren, nur mit Linsenpapier reinigen.</li><li>Beim großen Objektiv nur noch den <b>Feintrieb</b> benutzen.</li><li>Nach der Arbeit: kleinstes Objektiv einschwenken, Lampe aus, Präparat herunternehmen, Staubschutzhaube drauf.</li></ul>`,b:[
+ B('Mit welchem Objektiv beginnst du immer?',['Mit dem kleinsten (schwächsten)','Mit dem größten','Das ist egal','Mit dem mittleren'],'So findest du das Objekt leichter und hast den größten Abstand zum Präparat.'),
+ B('Warum schaust du beim Annähern von Objektiv und Präparat von der Seite?',['Damit das Objektiv das Präparat nicht berührt und zerdrückt','Damit mehr Licht ins Auge fällt','Damit das Bild farbig wird','Das muss man nicht'],'Das schützt Präparat und Linse.'),
+ B('Welchen Trieb benutzt du beim größten Objektiv nur noch?',['Den Feintrieb','Den Grobtrieb','Beide gleich viel','Keinen'],'Beim großen Objektiv ist der Abstand sehr klein. Mit dem Grobtrieb könntest du das Präparat zerdrücken.'),
+ B('Du schiebst den Objektträger nach <b>rechts</b>. Wohin bewegt sich das Bild im Mikroskop?',['Nach links','Nach rechts','Nach oben','Es bewegt sich nicht'],'Das Bild ist um 180° gedreht, darum läuft es in die Gegenrichtung.'),
+ B('Was passiert, wenn du von 10× auf 40× wechselst?',['Man sieht einen kleineren Ausschnitt größer, das Bild wird dunkler','Man sieht mehr vom Präparat','Das Bild wird heller','Nichts ändert sich'],'Mehr Vergrößerung bedeutet kleineres Sehfeld und weniger Licht. Dann die Blende etwas öffnen.'),
+ B('Womit reinigst du die Linsen?',['Mit Linsenpapier','Mit dem Finger','Mit dem T-Shirt','Mit Spülmittel'],'Finger hinterlassen Fett, Stoff kann kratzen.'),
+ B('Du legst ein kleines Papier mit dem Buchstaben <b>F</b> unter das Mikroskop. Wie siehst du es?',['Um 180° gedreht (auf dem Kopf und seitenverkehrt)','Genauso wie auf dem Papier','Nur seitenverkehrt','Gar nicht, Buchstaben sieht man nicht'],'Oben/unten und links/rechts sind vertauscht.')
+],g:['vergr','vergrObj','groesse','ordMik']},
+{id:'praep',n:'Präparate herstellen',i:'slide',buch:'Frischpräparat, Färben, Zeichnen',learn:()=>`<p>Ein <b>Präparat</b> ist das, was du unter dem Mikroskop betrachtest. Es muss <b>dünn</b> sein, damit Licht hindurchgeht.</p><h4>Frischpräparat der Zwiebelhaut</h4><ol>${ORD.prep.map(s=>`<li>${s}</li>`).join('')}</ol><p class="small">Das Häutchen findest du auf der Innenseite einer Zwiebelschuppe. Mit einem Skalpell kann man ein kleines Quadrat einritzen.</p>${exp('Tipp','Färben','Viele Zellteile sind fast durchsichtig. Ein Tropfen Farbstoff (z. B. Methylenblau oder Iod-Kaliumiodid-Lösung) wird an eine Seite des Deckglases gegeben und auf der anderen Seite mit Filterpapier durchgesaugt. Dann sieht man besonders den Zellkern besser.')}<h4>Weitere Präparate</h4><ul><li><b>Mundschleimhaut</b>: Mit einem sauberen Wattestäbchen innen sanft über die Wange streichen, in einen Wassertropfen tupfen, Deckglas auflegen, mit Methylenblau färben. Man sieht Tierzellen (Zellen des Menschen).</li><li><b>Wasserpest-Blatt</b>: Ein ganzes Blättchen in einen Wassertropfen legen. Es ist nur zwei Zellschichten dick. Man sieht viele grüne Chloroplasten.</li></ul><div class="fcards" style="margin-top:12px">${Object.keys(SPN).map(k=>`<div style="text-align:center">${view(k,10,0)}<div class="small"><b style="color:var(--ink)">${SPN[k]}</b> · 100-fach</div></div>`).join('')}</div><h4>Mikroskopische Zeichnung</h4><ul><li>Mit spitzem <b>Bleistift</b> auf weißem Papier, groß genug.</li><li>Nur zeichnen, was man <b>wirklich sieht</b> – nicht abmalen aus dem Buch.</li><li>Klare Linien, nicht schattieren, keine Farben.</li><li><b>Beschriften</b> mit geraden Linien, dazu Überschrift (Präparat), Datum und <b>Vergrößerung</b>.</li></ul>`,b:[
+ B('Warum muss ein Präparat sehr dünn sein?',['Damit das Licht von unten hindurchgehen kann','Damit es nicht schimmelt','Damit es auf den Objektträger passt','Damit es schneller trocknet'],'Beim Lichtmikroskop leuchtet das Licht durch das Präparat.'),
+ B('Warum setzt man das Deckglas schräg an und senkt es langsam ab?',['Damit keine Luftblasen entstehen','Damit es nicht kalt wird','Damit das Präparat bunt wird','Damit es schneller geht'],'Luftblasen sehen unter dem Mikroskop aus wie dicke schwarze Ringe.'),
+ B('Wozu färbt man ein Präparat zum Beispiel mit Methylenblau?',['Damit man Zellteile wie den Zellkern besser sieht','Damit die Zellen wachsen','Damit das Präparat länger hält','Damit es schöner riecht'],'Viele Zellteile sind fast durchsichtig.'),
+ B('Welche Zellen sieht man im Präparat der Mundschleimhaut?',['Tierzellen (Zellen des Menschen)','Pflanzenzellen','Bakterien','Gar keine Zellen'],'Der Mensch gehört biologisch zu den Tieren – seine Zellen haben keine Zellwand.'),
+ B('Warum sieht man in der Zwiebelhaut <b>keine</b> Chloroplasten?',['Die Zwiebel wächst im Dunkeln in der Erde und ist nicht grün','Zwiebeln sind Tiere','Die Chloroplasten werden beim Färben zerstört','Chloroplasten sind immer unsichtbar'],'Chloroplasten gibt es nur in grünen Pflanzenteilen, die Licht bekommen.'),
+ B('Was gehört <b>nicht</b> zu einer guten mikroskopischen Zeichnung?',['Farbig ausmalen und schattieren','Mit Bleistift zeichnen','Beschriften','Vergrößerung angeben'],'Gezeichnet wird mit klaren Bleistiftlinien, ohne Schatten und Farbe.'),
+ B('Womit legst du das Zwiebelhäutchen auf den Objektträger?',['Mit der Pinzette','Mit dem Finger','Mit dem Deckglas','Mit dem Filterpapier'],'So bleibt das dünne Häutchen glatt und sauber.')
+],g:['ordPrep','spec']},
+{id:'tier',n:'Die Tierzelle',i:'tz',buch:'Bau einer Tierzelle',learn:()=>`<p>Alle Lebewesen bestehen aus <b>Zellen</b>. Sie sind die kleinsten Bausteine des Lebens. Ein Mensch hat viele Billionen davon. Eine Zelle der Mundschleimhaut ist nur etwa 0,05 mm groß.</p><div class="diabox">${dia('tz',{nums:1})}${legend('tz')}</div><ul>${cellIds('tz').map(id=>`<li><b>${ZM[id][1]}</b>: ${ZM[id][5]}</li>`).join('')}</ul><p>Tierzellen haben <b>keine feste Zellwand</b>. Darum ist ihre Form oft rundlich oder unregelmäßig.</p>${exp('Wusstest du?','Robert Hooke','1665 sah der Engländer Robert Hooke in dünnen Korkscheiben kleine Kammern und nannte sie „cells“ – Zellen.')}`,b:[
+ B('Welche Zellbestandteile hat eine Tierzelle?',['Zellmembran, Zellplasma, Zellkern, Mitochondrien','Zellwand, Vakuole, Chloroplasten','Nur einen Zellkern','Zellwand, Zellkern, Chloroplasten'],'Zellwand, große Vakuole und Chloroplasten fehlen.'),
+ B('Warum sind Tierzellen oft rundlich oder unregelmäßig geformt?',['Sie haben keine feste Zellwand','Sie haben besonders viele Chloroplasten','Sie sind mit Luft gefüllt','Sie haben keinen Zellkern'],'Die Zellmembran ist dünn und biegsam.'),
+ B('Was ist die äußere Grenze einer Tierzelle?',['Die Zellmembran','Die Zellwand','Der Zellkern','Die Vakuole'],'Tierzellen haben keine Zellwand.'),
+ B('Was sind Zellen?',['Die kleinsten Bausteine aller Lebewesen','Kleine Steine im Körper','Nur die Bausteine von Pflanzen','Teile eines Mikroskops'],'Alle Lebewesen bestehen aus einer oder vielen Zellen.'),
+ B('Wie groß ist etwa eine Zelle der Mundschleimhaut?',['0,05 mm','5 mm','5 cm','0,5 m'],'Darum braucht man ein Mikroskop, um sie zu sehen.'),
+ B('Welcher Teil der Tierzelle ist im Schulmikroskop <b>kaum</b> zu sehen?',['Die Mitochondrien','Der Zellkern','Die Zellmembran','Das Zellplasma'],'Mitochondrien sind sehr klein. Man erkennt sie erst gut im Elektronenmikroskop.')
+],g:['tapTZ','nameTZ']},
+{id:'pflanze',n:'Die Pflanzenzelle',i:'pz',buch:'Bau einer Pflanzenzelle',learn:()=>`<p>Pflanzenzellen haben alles, was eine Tierzelle hat – und <b>drei Dinge zusätzlich</b>: Zellwand, große Vakuole und Chloroplasten.</p><div class="diabox">${dia('pz',{nums:1})}${legend('pz')}</div><ul>${cellIds('pz').map(id=>`<li><b>${ZM[id][1]}</b>: ${ZM[id][5]}</li>`).join('')}</ul><p>Durch die feste <b>Zellwand</b> sind Pflanzenzellen meist <b>eckig</b> (rechteckig oder vieleckig). Der Zellkern wird von der großen Vakuole oft an den Rand gedrückt.</p>${exp('V','Welke Pflanze','Bekommt eine Pflanze kein Wasser, verlieren die Vakuolen Wasser. Der Innendruck sinkt, die Zellen werden schlaff – die Pflanze welkt. Nach dem Gießen richtet sie sich wieder auf.')}`,b:[
+ B('Welche drei Bestandteile hat eine Pflanzenzelle <b>zusätzlich</b> zur Tierzelle?',['Zellwand, Vakuole, Chloroplasten','Zellkern, Zellmembran, Zellplasma','Mitochondrien, Zellkern, Zellwand','Chloroplasten, Zellkern, Mitochondrien'],'Zellkern, Zellmembran, Zellplasma und Mitochondrien haben beide.'),
+ B('Woraus besteht die Zellwand?',['Aus Cellulose','Aus Fett','Aus Kalk','Aus Chlorophyll'],'Cellulose ist ein fester Stoff, auch Papier besteht vor allem daraus.'),
+ B('Warum sind Pflanzenzellen meist eckig?',['Wegen der festen Zellwand','Wegen der Chloroplasten','Weil sie keinen Zellkern haben','Weil sie aus Glas sind'],'Die Zellwand gibt die Form vor.'),
+ B('Was ist der Zellsaft?',['Die Flüssigkeit in der Vakuole: Wasser mit gelösten Stoffen','Das Blattgrün','Der Inhalt des Zellkerns','Der Saft zwischen zwei Zellen'],'In roten Zwiebeln oder Rotkohl enthält der Zellsaft Farbstoffe.'),
+ B('Warum welkt eine Pflanze, die zu wenig Wasser bekommt?',['Die Vakuolen verlieren Wasser, der Innendruck sinkt','Die Zellwände lösen sich auf','Die Zellkerne platzen','Die Chloroplasten werden zu groß'],'Der Druck der vollen Vakuole hält die Zellen prall.'),
+ B('Was liegt in der Pflanzenzelle direkt innen an der Zellwand?',['Die Zellmembran','Die Vakuole','Der Zellkern','Nichts'],'Die Zellmembran umgibt das Zellplasma. Außen herum liegt die Zellwand.'),
+ B('Wo liegt der Zellkern in einer Pflanzenzelle oft?',['Am Rand, weil die große Vakuole viel Platz braucht','Immer genau in der Mitte','Außerhalb der Zellwand','In der Vakuole'],'Die Vakuole füllt oft den größten Teil der Zelle.')
+],g:['tapPZ','namePZ']},
+{id:'funkt',n:'Aufgaben der Zellbestandteile',i:'mito',buch:'Funktionen',learn:()=>`<div class="scroll"><table><tr><th>Bestandteil</th><th>Aufgabe</th></tr>${ZB.map(z=>`<tr><td><b>${z[1]}</b></td><td>${z[5]}</td></tr>`).join('')}</table></div><h4>Bilder zum Merken</h4><ul><li><b>Zellkern</b> = Steuerzentrale (wie ein Chef, der den Bauplan hat)</li><li><b>Zellmembran</b> = Türsteher (entscheidet, was hinein und hinaus darf)</li><li><b>Mitochondrien</b> = Kraftwerke (liefern Energie)</li><li><b>Chloroplasten</b> = Solar-Küche (machen mit Sonnenlicht Zucker)</li><li><b>Vakuole</b> = Wassertank und Lager</li><li><b>Zellwand</b> = Mauer (fest und stabil)</li></ul><h4>Fotosynthese und Zellatmung</h4><p><span class="f2">Fotosynthese (Chloroplasten):</span><br>Kohlenstoffdioxid + Wasser → Traubenzucker + Sauerstoff (mit Lichtenergie)</p><p><span class="f2">Zellatmung (Mitochondrien):</span><br>Traubenzucker + Sauerstoff → Kohlenstoffdioxid + Wasser (Energie wird frei)</p><p class="small">Auch Pflanzen atmen: Ihre Zellen haben ebenfalls Mitochondrien.</p>`,b:[
+ B('Welcher Zellbestandteil wird als „Steuerzentrale“ bezeichnet?',['Zellkern','Vakuole','Zellwand','Zellplasma'],'Er enthält die Erbinformation und steuert die Vorgänge in der Zelle.'),
+ B('Wo findet die Fotosynthese statt?',['In den Chloroplasten','In den Mitochondrien','Im Zellkern','In der Vakuole'],'Chloroplasten enthalten das grüne Blattgrün (Chlorophyll).'),
+ B('Was brauchen Chloroplasten für die Fotosynthese?',['Licht, Kohlenstoffdioxid und Wasser','Nur Sauerstoff','Traubenzucker und Sauerstoff','Dunkelheit'],'Daraus bauen sie Traubenzucker; Sauerstoff entsteht.'),
+ B('Warum heißen die Mitochondrien „Kraftwerke der Zelle“?',['Sie setzen Energie aus Nährstoffen frei','Sie erzeugen Strom','Sie machen die Zelle fest','Sie speichern Wasser'],'Bei der Zellatmung wird die Energie aus Traubenzucker nutzbar.'),
+ B('Haben Pflanzenzellen Mitochondrien?',['Ja, auch Pflanzenzellen brauchen Energie aus der Zellatmung','Nein, Pflanzen haben nur Chloroplasten','Nur nachts','Nur in den Wurzeln'],'Pflanzen machen Fotosynthese und Zellatmung.'),
+ B('Welcher Teil regelt, welche Stoffe in die Zelle hinein- und herauskommen?',['Zellmembran','Zellwand','Zellkern','Chloroplast'],'Die Zellwand ist durchlässig, die Zellmembran kontrolliert.'),
+ B('Wo ist die Erbinformation einer Zelle gespeichert?',['Im Zellkern','In der Vakuole','In der Zellwand','Im Zellplasma'],'Sie enthält den Bauplan für das Lebewesen.'),
+ B('Was entsteht bei der Fotosynthese außer Traubenzucker?',['Sauerstoff','Kohlenstoffdioxid','Stickstoff','Salz'],'Diesen Sauerstoff atmen wir ein.')
+],g:['fnZelle','partOfFn','tapFn']},
+{id:'vergl',n:'Tier- und Pflanzenzelle vergleichen',i:'vs',buch:'Gemeinsamkeiten und Unterschiede',learn:()=>`<div class="scroll"><table><tr><th>Bestandteil</th><th>Tierzelle</th><th>Pflanzenzelle</th></tr>${ZB.map(z=>`<tr><td><b>${z[1]}</b>${z[0]==='vakuole'?' (groß)':''}</td><td>${z[3]?'<span class="yes">ja</span>':'<span class="no2">nein</span>'}</td><td>${z[4]?'<span class="yes">ja</span>':'<span class="no2">nein</span>'}</td></tr>`).join('')}</table></div><div class="fcards" style="margin-top:12px"><div>${dia('tz')}<p class="small" style="text-align:center"><b style="color:var(--ink)">Tierzelle</b>: rundlich, biegsam</p></div><div>${dia('pz')}<p class="small" style="text-align:center"><b style="color:var(--ink)">Pflanzenzelle</b>: eckig, fest</p></div></div><h4>Merke</h4><ul><li><b>Gemeinsam:</b> Zellmembran, Zellplasma, Zellkern, Mitochondrien</li><li><b>Nur Pflanzenzelle:</b> Zellwand, große Vakuole, Chloroplasten</li><li>Achtung: Nicht jede Pflanzenzelle hat Chloroplasten – Zellen aus Wurzeln oder der Zwiebel sind nicht grün.</li></ul>`,b:[
+ B('Was haben Tier- und Pflanzenzellen <b>gemeinsam</b>?',['Zellkern, Zellplasma, Zellmembran, Mitochondrien','Zellwand und Vakuole','Chloroplasten','Nichts'],'Das sind die Grundbausteine jeder dieser Zellen.'),
+ B('Du siehst Zellen mit Zellwand und großer Vakuole, aber ohne Chloroplasten. Was ist das?',['Pflanzenzellen, z. B. aus der Zwiebel','Tierzellen','Zellen der Mundschleimhaut','Das gibt es nicht'],'Zellwand und Vakuole zeigen: Pflanze. Nicht grüne Teile haben keine Chloroplasten.'),
+ B('Woran erkennst du eine Tierzelle unter dem Mikroskop?',['Keine Zellwand, unregelmäßige Form, keine Chloroplasten','Grüne Körnchen','Dicke, eckige Wand','Eine riesige Vakuole'],'Tierzellen sind nur von der dünnen Zellmembran umgeben.'),
+ B('Welche Zelle kann Fotosynthese betreiben?',['Eine Pflanzenzelle mit Chloroplasten','Jede Tierzelle','Eine Zelle der Mundschleimhaut','Eine Zwiebelhautzelle'],'Nur Zellen mit Chloroplasten.'),
+ B('Welcher Satz ist <b>falsch</b>?',['Tierzellen haben eine Zellwand aus Cellulose','Pflanzenzellen haben eine Zellmembran','Beide Zellen haben einen Zellkern','Beide Zellen haben Mitochondrien'],'Tierzellen haben keine Zellwand.')
+],g:['where','whichCell','where']},
+{id:'ebene',n:'Vom Einzeller zum Organismus',i:'levels',opt:1,buch:'Einzeller, Vielzeller, Gewebe, Organe',learn:()=>`<h4>Einzeller</h4><p>Manche Lebewesen bestehen aus <b>nur einer Zelle</b>, zum Beispiel das <b>Pantoffeltierchen</b> oder die <b>Amöbe</b>. Diese eine Zelle erledigt alles: Nahrung aufnehmen, sich bewegen, sich vermehren.</p><h4>Vielzeller</h4><p>Pflanzen, Tiere und Menschen bestehen aus sehr vielen Zellen. Die Zellen sind <b>spezialisiert</b> – sie haben unterschiedliche Formen und Aufgaben (z. B. Muskelzellen, Nervenzellen, rote Blutzellen). Das nennt man <b>Arbeitsteilung</b>.</p><h4>Von klein nach groß</h4><div class="steps">${ORD.ebene.map((s,i)=>`<span>${s}</span>${i<4?'<i>→</i>':''}`).join('')}</div><ul><li><b>Gewebe</b>: viele gleichartige Zellen mit derselben Aufgabe (z. B. Muskelgewebe)</li><li><b>Organ</b>: mehrere Gewebe arbeiten zusammen (z. B. Herz, Blatt)</li><li><b>Organsystem</b>: mehrere Organe mit gemeinsamer Aufgabe (z. B. Verdauungssystem)</li><li><b>Organismus</b>: das ganze Lebewesen</li></ul>`,b:[
+ B('Welches Lebewesen ist ein Einzeller?',['Pantoffeltierchen','Regenwurm','Löwenzahn','Wasserpest'],'Es besteht aus nur einer Zelle.'),
+ B('Was ist ein Gewebe?',['Viele gleichartige Zellen mit derselben Aufgabe','Ein einzelnes Organ','Ein Stoff zum Nähen','Mehrere Organsysteme'],'Beispiel: Muskelgewebe, Nervengewebe.'),
+ B('Welches ist ein Organ?',['Herz','Muskelzelle','Zellkern','Verdauungssystem'],'Ein Organ besteht aus mehreren Geweben.'),
+ B('Was bedeutet „Arbeitsteilung“ bei Vielzellern?',['Verschiedene Zellen übernehmen verschiedene Aufgaben','Alle Zellen machen das Gleiche','Zellen teilen sich in zwei Hälften','Der Organismus arbeitet nur tagsüber'],'Darum sehen z. B. Nervenzellen anders aus als Blutzellen.')
+],g:['ordEbene']}
+];
+const TM=Object.fromEntries(T.map(t=>[t.id,t]));
+
+const mk=(tp,useGen)=>{const t=TM[tp];const q=(useGen&&t.g.length)||!t.b.length?G[pick(t.g)]():pick(t.b)();q.topic=tp;return q};
+function roundFor(tp,n=8){const t=TM[tp];const bank=shuf(t.b);const out=[];let j=Math.floor(Math.random()*t.g.length);for(let i=0;i<n;i++){let q;if(t.g.length&&(i%2===1||!bank.length))q=G[t.g[j++%t.g.length]]();else if(bank.length)q=bank.pop()();else break;q.topic=tp;out.push(q)}return shuf(out)}
+
+/* ---------- Quiz ---------- */
+let Q=null,timer=0;
+const BASE={mc:10,num:20,tap:15,ord:20};
+function start(mode,list,extra={}){clearInterval(timer);Q=Object.assign({mode,list,i:0,pts:0,ok:0,streak:0,best:0,wrong:[],lv0:lvl(S.xp)},extra);if(mode==='blitz'){Q.end=Date.now()+60000;timer=setInterval(tick,200)}vQuiz()}
+function tick(){if(!Q||Q.mode!=='blitz'){clearInterval(timer);return}const left=Math.max(0,Q.end-Date.now());const b=document.getElementById('tb');if(b)b.style.width=(left/600)+'%';const s=document.getElementById('ts');if(s)s.textContent=Math.ceil(left/1000)+' s';if(left<=0){clearInterval(timer);vResult()}}
+function flame(on){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 4 6 7 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 .5 2 1.5 3 2.5 3 0-3 0-5 .5-7Z" fill="${on?'var(--yel)':'none'}" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/></svg>`}
+const ordHtml=q=>{const it=ORD[q.key];return q.perm.map(k=>{const n=q.sel.indexOf(k);return `<button class="opt ordb${q.done?(n===k?' ok':' bad'):''}" data-a="ord:${k}"${q.done?' disabled':''}><span class="onum${n>=0?' on':''}">${n>=0?n+1:''}</span><span>${it[k]}</span></button>`}).join('')};
+function vQuiz(){
+ const q=Q.list[Q.i];if(!q){vResult();return}
+ if(q.t==='ord'&&!q.perm){let p;do p=shuf([...ORD[q.key].keys()]);while(p.every((x,i)=>x===i));q.perm=p;q.sel=[]}
+ const head=Q.mode==='blitz'?`<span id="ts">60 s</span>`:`Frage ${Q.i+1} von ${Q.list.length}`;
+ const prog=Q.mode==='blitz'?`<div class="prog t"><i id="tb" style="width:${Math.max(0,Q.end-Date.now())/600}%"></i></div>`:`<div class="prog"><i style="width:${Q.i/Q.list.length*100}%"></i></div>`;
+ let body='';
+ if(q.t==='mc')body=`<div class="opts${q.so?' so':''}">${q.opts.map((o,i)=>`<button class="opt" data-a="opt:${i}" id="o${i}">${o.h}</button>`).join('')}</div>`;
+ if(q.t==='num')body=`<div class="inrow"><input id="ans" class="num" inputmode="decimal" autocomplete="off" enterkeyhint="done" aria-label="Ergebnis" placeholder="Ergebnis">${q.unit?`<span class="unit">${q.unit}</span>`:''}</div><div class="hint" id="hint"></div>`;
+ if(q.t==='tap')body=`<div class="diabox" id="tw">${dia(q.kind,{tap:1})}</div>`;
+ if(q.t==='ord')body=`<div class="opts" id="ow">${ordHtml(q)}</div>`;
+ const acts=q.t==='num'?`<button class="btn sec" data-a="hint" id="hb">Tipp</button><button class="btn" data-a="check">Prüfen</button>`:q.t==='ord'?`<button class="btn sec" data-a="ordreset">Von vorn</button><button class="btn" data-a="check">Prüfen</button>`:'';
+ const tn=TM[q.topic]?TM[q.topic].n:'';
+ render(`<div class="wrap qwrap"><div class="qhead"><button class="btn ghost" data-a="quit" style="min-height:44px">Beenden</button><span>${head}</span><span class="streak" title="Serie">${flame(Q.streak>1)}${Q.streak>1?Q.streak+'er Serie':''}</span><span class="pts" id="pts">${Q.pts} P</span></div>${prog}<div class="qcard"><div class="small">${tn}</div><div class="qt">${q.q}</div>${q.svg||''}${body}<div class="fb" id="fb"></div></div><div class="act" id="act">${acts}</div></div>`);
+ window.scrollTo(0,0);
+ const inp=document.getElementById('ans');if(inp){inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();A.check()}});inp.focus({preventScroll:true})}
+}
+function score(q,ok){
+ q.done=1;q.right=ok;let p=0;
+ if(ok){Q.streak++;Q.best=Math.max(Q.best,Q.streak);Q.ok++;p=(q.hinted?BASE[q.t]/2:BASE[q.t])+Math.min(Q.streak-1,5)*2}else{Q.streak=0;Q.wrong.push(q)}
+ Q.pts+=p;S.xp+=p;const a=S.ans[q.topic]||(S.ans[q.topic]=[0,0]);a[0]++;if(ok)a[1]++;save();updateTop();
+ const el=document.getElementById('pts');if(el){el.textContent=Q.pts+' P';el.classList.remove('pop');void el.offsetWidth;if(ok)el.classList.add('pop')}
+ return p;
+}
+function feedback(q,ok,p,right){
+ const fb=document.getElementById('fb');
+ if(Q.mode==='blitz'){setTimeout(next,ok?550:1500);if(!ok){fb.className='fb bad';fb.innerHTML=`<b class="big">Leider falsch</b>${right?`<p>Richtig: <b>${right}</b></p>`:''}`}return}
+ fb.className='fb '+(ok?'ok':'bad');
+ fb.innerHTML=`<b class="big">${ok?pick(['Richtig!','Stark!','Genau!','Volltreffer!','Super!'])+' +'+p+' Punkte':'Leider falsch'}</b>${!ok&&right?`<p>Richtig wäre: <b>${right}</b></p>`:''}${q.ex?`<p>${q.ex}</p>`:''}`;
+ document.getElementById('act').innerHTML=`<button class="btn" data-a="next" id="nx">${Q.i+1<Q.list.length?'Weiter':'Auswertung'}</button>`;
+ fb.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function next(){if(!Q||Q.over)return;Q.i++;if(Q.mode==='blitz'&&Q.i>=Q.list.length)Q.list.push(blitzQ());if(Q.i>=Q.list.length)vResult();else vQuiz()}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace(',','.').replace(/[^0-9.\-]/g,'');return s===''?NaN:parseFloat(s)}
+const blitzPool=()=>T.flatMap(t=>t.b.map(f=>[t.id,f])).concat([['mikro',G.tapMik],['mikro',G.nameMik],['mikro',G.fnMik],['tier',G.tapTZ],['pflanze',G.tapPZ],['pflanze',G.namePZ],['funkt',G.fnZelle],['funkt',G.partOfFn],['vergl',G.where],['vergl',G.whichCell],['praep',G.spec],['bedien',G.vergr]]);
+let BP=null;
+function blitzQ(){BP=BP||blitzPool();const e=pick(BP);const q=e[1]();q.topic=e[0];return q}
+const rightOf=q=>q.t==='num'?`${fm(q.ans)}${q.unit?(q.unit[0]==='-'?'':' ')+q.unit:''}`:q.t==='tap'?PN[q.part]:q.t==='ord'?'<br>'+ORD[q.key].map((s,i)=>`${i+1}. ${s}`).join('<br>'):q.opts.find(o=>o.ok).h;
+const givenOf=q=>q.t==='num'?fm(q.given)+(q.unit?(q.unit[0]==='-'?'':' ')+q.unit:''):q.t==='tap'?PN[q.given]:'';
+
+/* ---------- Hero: virtuelles Mikroskop ---------- */
+const HS={obj:4,f:3,sp:'zw',light:1};
+const heroHtml=()=>{const sharp=HS.f===0;return `${view(HS.sp,HS.obj,Math.abs(HS.f)*1.3,HS.light)}<p class="heronote"><b style="color:#fff;font-size:18px">${10*HS.obj}-fach</b> · Okular 10× · Objektiv ${HS.obj}× · ${SPN[HS.sp]}<br>${!HS.light?'Zu dunkel – Licht einschalten!':sharp?'Scharf gestellt!':'Unscharf – dreh am Feintrieb.'}</p>`};
+const hero=()=>{const w=document.getElementById('hw');if(w)w.innerHTML=heroHtml();document.querySelectorAll('[data-a^="hobj:"]').forEach(b=>b.classList.toggle('on',+b.dataset.a.split(':')[1]===HS.obj));const l=document.getElementById('hl');if(l)l.textContent=HS.light?'Licht aus':'Licht an'};
+
+/* ---------- Aktionen ---------- */
+const A={
+ home:()=>{clearInterval(timer);Q=null;vHome()},
+ topic:id=>vTopic(id),
+ practice:id=>{S.learned[id]=1;save();start('topic',roundFor(id),{topic:id})},
+ blitz:()=>{BP=null;start('blitz',[blitzQ(),blitzQ()])},
+ test:()=>{const ids=shuf(T.filter(t=>!t.opt).map(t=>t.id));const l=[];for(let i=0;i<12;i++)l.push(mk(ids[i%ids.length],i%2===0));start('test',l)},
+ weak:()=>{const sc=T.filter(t=>!t.opt||S.ans[t.id]).map(t=>{const a=S.ans[t.id];return[t.id,a&&a[0]?a[1]/a[0]:-1]}).sort((x,y)=>x[1]-y[1]).slice(0,3).map(x=>x[0]);const l=[];for(let i=0;i<9;i++)l.push(mk(sc[i%3],Math.random()<.5));start('weak',shuf(l),{weakT:sc})},
+ stats:()=>vStats(),
+ spick:()=>vSpick(),
+ opt:i=>{const q=Q.list[Q.i];if(q.done||q.t!=='mc')return;const o=q.opts[+i];const ok=o.ok;document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(q.opts[k].ok)b.classList.add('ok');else if(k===+i)b.classList.add('bad')});const p=score(q,ok);feedback(q,ok,p,ok?'':rightOf(q))},
+ tap:id=>{const q=Q&&Q.list[Q.i];if(!q||q.t!=='tap'||q.done)return;const ok=id===q.part;q.given=id;document.querySelectorAll('#tw .pt').forEach(g=>{g.removeAttribute('data-a');const p=g.dataset.p;if(p===q.part)g.classList.add('ok');else if(p===id)g.classList.add('bad')});const p=score(q,ok);feedback(q,ok,p,ok?'':rightOf(q)+` (du hast ${PN[id]} angetippt)`)},
+ ord:k=>{const q=Q&&Q.list[Q.i];if(!q||q.t!=='ord'||q.done)return;k=+k;const n=q.sel.indexOf(k);if(n>=0)q.sel=q.sel.slice(0,n);else q.sel.push(k);document.getElementById('ow').innerHTML=ordHtml(q)},
+ ordreset:()=>{const q=Q.list[Q.i];if(q.done)return;q.sel=[];document.getElementById('ow').innerHTML=ordHtml(q)},
+ check:()=>{const q=Q.list[Q.i];if(!q||q.done)return;
+  if(q.t==='num'){const inp=document.getElementById('ans');const v=parseNum(inp.value);if(isNaN(v)){inp.classList.add('bad');inp.placeholder='Bitte eine Zahl eingeben';inp.focus();return}const ok=Math.abs(v-q.ans)<=Math.max(q.tol,.0051);inp.classList.add(ok?'ok':'bad');inp.disabled=true;q.given=v;const p=score(q,ok);feedback(q,ok,p,rightOf(q))}
+  if(q.t==='ord'){if(q.sel.length<ORD[q.key].length){const fb=document.getElementById('fb');fb.className='fb bad';fb.innerHTML='<b>Tippe zuerst alle Schritte in einer Reihenfolge an.</b>';return}const ok=q.sel.every((k,i)=>k===i);const p=score(q,ok);document.getElementById('ow').innerHTML=ordHtml(q);feedback(q,ok,p,ok?'':rightOf(q))}},
+ hint:()=>{const q=Q.list[Q.i];if(q.done)return;q.hinted=1;document.getElementById('hint').innerHTML=`<b>Tipp:</b> ${q.hint} <span class="small">(halbe Punkte)</span>`;const hb=document.getElementById('hb');if(hb)hb.disabled=true},
+ next:()=>next(),
+ hobj:o=>{o=+o;if(o!==HS.obj){if(o>HS.obj&&HS.f===0)HS.f=pick([-1,1]);HS.obj=o}hero()},
+ hf:d=>{HS.f=Math.max(-4,Math.min(4,HS.f+(+d)));hero()},
+ hsp:()=>{const k=Object.keys(SPN);HS.sp=k[(k.indexOf(HS.sp)+1)%k.length];HS.f=pick([-2,2,3]);hero()},
+ hlight:()=>{HS.light=HS.light?0:1;hero()},
+ quit:()=>{if(Q&&Q.list.some(q=>q.done))vResult();else A.home()},
+ again:()=>{const m=Q.mode;if(m==='topic')A.practice(Q.topic);else if(m==='blitz')A.blitz();else if(m==='test')A.test();else A.weak()},
+ reset:()=>{document.getElementById('cf').innerHTML=`<div class="confirm"><p><b>Wirklich alle Punkte und Ergebnisse löschen?</b></p><button class="btn" style="background:var(--bad)" data-a="reset2">Ja, löschen</button> <button class="btn sec" data-a="stats">Abbrechen</button></div>`},
+ reset2:()=>{S=fresh();save();updateTop();vStats()}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const [a,arg]=t.dataset.a.split(':');if(A[a]){e.preventDefault();A[a](arg)}});
+document.addEventListener('keydown',e=>{if(!Q||Q.over||!Q.list[Q.i])return;const q=Q.list[Q.i];if(q.t==='mc'&&!q.done&&/^[1-4]$/.test(e.key)&&+e.key<=q.opts.length&&document.activeElement.tagName!=='INPUT')A.opt(+e.key-1);else if(q.done&&e.key==='Enter'&&Q.mode!=='blitz'){e.preventDefault();next()}});
+
+/* ---------- Ansichten ---------- */
+const stars=n=>`<span class="stars" aria-label="${n} von 3 Sternen">${[0,1,2].map(i=>`<span class="${i<n?'':'no'}">★</span>`).join('')}</span>`;
+function vHome(){
+ const i=lvl(S.xp),cur=LV[i][0],nx=LV[i+1]?LV[i+1][0]:cur,pc=LV[i+1]?(S.xp-cur)/(nx-cur)*100:100;
+ const tot=T.reduce((s,t)=>s+(S.stars[t.id]||0),0);
+ render(`<section class="band"><div class="bin"><div><h1>Mikroskop & Zelle</h1><p>Biologie Klasse 7: Wie ist ein Mikroskop aufgebaut, wie benutzt man es richtig, und was steckt in Tier- und Pflanzenzellen? Lerne ein Thema, übe, sammle Punkte und Sterne.</p><div class="rank"><span class="small" style="color:#dbe8f7">Rang ${i+1} von ${LV.length}</span><br><b>${LV[i][1]}</b> · ${fm(S.xp)} Punkte<div class="bar"><i style="width:${pc}%"></i></div><span class="small" style="color:#dbe8f7">${LV[i+1]?`Noch ${fm(nx-S.xp)} Punkte bis „${LV[i+1][1]}“`:'Höchster Rang erreicht!'} · ${tot} von ${T.length*3} Sternen</span></div></div><div class="hero"><div id="hw">${heroHtml()}</div><div class="hbtns"><div class="seg" role="group" aria-label="Objektiv wählen">${[4,10,40].map(o=>`<button class="btn sec${HS.obj===o?' on':''}" data-a="hobj:${o}">${o}×</button>`).join('')}</div><button class="btn y" data-a="hf:-1" aria-label="Feintrieb nach links drehen">◀ Feintrieb</button><button class="btn y" data-a="hf:1" aria-label="Feintrieb nach rechts drehen">Feintrieb ▶</button></div><div class="hbtns" style="margin-top:8px"><button class="btn sec" data-a="hsp">Anderes Präparat</button><button class="btn sec" data-a="hlight" id="hl">${HS.light?'Licht aus':'Licht an'}</button></div></div></div></section>
+ <div class="wrap"><div class="modes"><button class="mode hot" data-a="blitz">${sv('knob')}<div><b>Blitzrunde</b><span>60 Sekunden, so viele Treffer wie möglich · Rekord ${S.blitz} P</span></div></button><button class="mode" data-a="test">${sv('slide')}<div><b>Probetest mit Note</b><span>12 gemischte Aufgaben wie in der Klassenarbeit</span></div></button><button class="mode" data-a="weak">${sv('lens')}<div><b>Schwächen üben</b><span>Aufgaben aus deinen schwächsten Themen</span></div></button></div>
+ <h2>Themen</h2><div class="topics">${T.map(t=>{const a=S.ans[t.id];return `<button class="tp" data-a="topic:${t.id}">${sv(t.i)}<b>${t.n}${t.opt?' <span class="small">(falls behandelt)</span>':''}</b><small>${stars(S.stars[t.id]||0)} ${a?Math.round(a[1]/a[0]*100)+' % richtig':'neu'}</small></button>`}).join('')}</div>
+ <div class="links"><button class="btn" data-a="spick">Spickzettel: Mikroskop & Zelle</button><button class="btn sec" data-a="stats">Meine Statistik</button></div></div>`);
+ window.scrollTo(0,0);
+}
+function vTopic(id){
+ const t=TM[id];const a=S.ans[id];
+ render(`<div class="wrap qwrap"><button class="btn ghost" data-a="home">← Übersicht</button><h1 style="font-size:clamp(28px,6vw,40px);margin-top:6px">${t.n}</h1><p class="small">${stars(S.stars[id]||0)} ${a?`${a[1]} von ${a[0]} Aufgaben richtig`:'Noch nicht geübt'} · ${t.buch}</p><div class="learn"><h3>Das musst du wissen</h3>${t.learn()}</div><div class="act"><button class="btn y" data-a="practice:${id}">Jetzt üben (8 Aufgaben)</button></div></div>`);
+ window.scrollTo(0,0);
+}
+const noteOf=p=>p>=.92?1:p>=.81?2:p>=.67?3:p>=.5?4:p>=.3?5:6;
+const today=()=>new Date().toLocaleDateString('de-DE');
+function vResult(){
+ clearInterval(timer);Q.over=1;const n=Q.list.filter(q=>q.done).length,pc=n?Q.ok/n:0;let top='',extra='';
+ if(Q.mode==='topic'){const st=pc>=.9?3:pc>=.7?2:pc>=.5?1:0;const old=S.stars[Q.topic]||0;S.stars[Q.topic]=Math.max(old,st);top=`<div>${stars(st)}</div>`;if(st>old)extra=`<div class="lvup">Neuer Sternrekord in „${TM[Q.topic].n}“!</div>`}
+ if(Q.mode==='test'){const no=noteOf(pc);S.tests.unshift({d:today(),p:Math.round(pc*100),n:no,k:Q.ok,of:n});S.tests=S.tests.slice(0,20);top=`<div class="small">Deine Note (geschätzt)</div><div class="note">${no}</div>`}
+ if(Q.mode==='blitz'){const rec=Q.pts>S.blitz;if(rec)S.blitz=Q.pts;top=rec&&Q.pts>0?`<div class="lvup">Neuer Rekord in der Blitzrunde!</div>`:`<p class="small">Dein Rekord: ${S.blitz} Punkte</p>`}
+ const l1=lvl(S.xp);if(l1>Q.lv0)extra+=`<div class="lvup">Aufgestiegen! Neuer Rang: ${LV[l1][1]}</div>`;
+ save();
+ const rv=Q.wrong.map(q=>`<div class="rv"><div>${q.q}</div>${q.svg||''}<div class="small">Richtig: <b>${rightOf(q)}</b>${q.given!=null&&givenOf(q)?` · deine Antwort: ${givenOf(q)}`:''}</div>${q.ex?`<div class="small">${q.ex}</div>`:''}</div>`).join('');
+ render(`<div class="wrap qwrap"><div class="res">${top}<div class="big">${Q.pts}</div><div>Punkte</div></div>${extra}<div class="kpis"><div class="kpi"><b>${Q.ok} / ${n}</b><span>richtig</span></div><div class="kpi"><b>${Math.round(pc*100)} %</b><span>Trefferquote</span></div><div class="kpi"><b>${Q.best}</b><span>längste Serie</span></div></div>${rv?`<h2>Das schauen wir uns nochmal an</h2>${rv}`:n?'<p><b>Alles richtig – stark!</b></p>':''}<div class="act"><button class="btn sec" data-a="home">Übersicht</button><button class="btn" data-a="again">Nochmal</button></div></div>`);
+ window.scrollTo(0,0);
+}
+function vStats(){
+ const all=Object.values(S.ans).reduce((s,a)=>[s[0]+a[0],s[1]+a[1]],[0,0]);
+ render(`<div class="wrap qwrap"><button class="btn ghost" data-a="home">← Übersicht</button><h1 style="font-size:clamp(28px,6vw,40px);margin-top:6px">Meine Statistik</h1><div class="kpis"><div class="kpi"><b>${fm(S.xp)}</b><span>Punkte gesamt</span></div><div class="kpi"><b>${all[0]}</b><span>Aufgaben gelöst</span></div><div class="kpi"><b>${all[0]?Math.round(all[1]/all[0]*100):0} %</b><span>richtig</span></div><div class="kpi"><b>${S.blitz}</b><span>Blitz-Rekord</span></div></div>
+ <h2>Nach Themen</h2>${T.map(t=>{const a=S.ans[t.id]||[0,0];const p=a[0]?a[1]/a[0]*100:0;return `<div class="row"><span>${t.n}</span><span class="m"><i style="width:${p}%;background:${!a[0]?'var(--line)':p>=75?'var(--ok)':p>=50?'var(--yel)':'var(--bad)'}"></i></span><span>${a[0]?Math.round(p)+' % · '+a[1]+'/'+a[0]:'–'}</span></div>`}).join('')}
+ <h2>Probetests</h2>${S.tests.length?`<div class="scroll"><table><tr><th>Datum</th><th>Richtig</th><th style="text-align:right">Prozent</th><th style="text-align:right">Note</th></tr>${S.tests.map(x=>`<tr><td>${esc(x.d)}</td><td>${x.k} / ${x.of}</td><td style="text-align:right">${x.p} %</td><td style="text-align:right"><b>${x.n}</b></td></tr>`).join('')}</table></div>`:'<p class="small">Noch kein Probetest gemacht.</p>'}
+ <p class="small" style="margin-top:20px">Notenschlüssel (Schätzung): ab 92 % → 1, ab 81 % → 2, ab 67 % → 3, ab 50 % → 4, ab 30 % → 5. Der Probetest lässt „Vom Einzeller zum Organismus“ weg. Die Daten bleiben nur auf diesem Gerät.</p><button class="btn sec" data-a="reset">Fortschritt löschen</button><div id="cf"></div></div>`);
+ window.scrollTo(0,0);
+}
+function vSpick(){
+ const c=(h,b)=>`<div class="learn"><h3>${h}</h3>${b}</div>`;
+ render(`<div class="wrap"><button class="btn ghost" data-a="home">← Übersicht</button><h1 style="font-size:clamp(28px,6vw,40px);margin:6px 0 16px">Spickzettel</h1><div class="fcards">
+ ${c('Das Mikroskop',`${dia('mik',{nums:1})}${legend('mik')}`)}
+ ${c('Teile und Aufgaben',`<p><b>Okular</b> und <b>Objektiv</b>: Linsen, vergrößern<br><b>Objektivrevolver</b>: Objektiv wechseln<br><b>Objekttisch</b> + <b>Klemmen</b>: Präparat halten<br><b>Blende</b>: Lichtmenge regeln<br><b>Lichtquelle</b>: beleuchtet von unten<br><b>Grobtrieb</b>: grob scharf stellen<br><b>Feintrieb</b>: genau scharf stellen<br><b>Stativ</b>, <b>Fuß</b>, <b>Tubus</b>: Halt und Verbindung</p>`)}
+ ${c('Richtig mikroskopieren',`<ol>${ORD.mik.map(s=>`<li>${s}</li>`).join('')}</ol><p class="f2">Gesamtvergrößerung = Okular · Objektiv</p><p class="small">Bild ist um 180° gedreht. Beim großen Objektiv nur Feintrieb!</p>`)}
+ ${c('Frischpräparat',`<ol>${ORD.prep.map(s=>`<li>${s}</li>`).join('')}</ol><p class="small">Färben: Farbstoff an einer Seite zugeben, auf der anderen mit Filterpapier durchsaugen. Zeichnen: Bleistift, nur was man sieht, beschriften, Vergrößerung angeben.</p>`)}
+ ${c('Tierzelle',`${dia('tz',{nums:1})}${legend('tz')}`)}
+ ${c('Pflanzenzelle',`${dia('pz',{nums:1})}${legend('pz')}`)}
+ ${c('Zellbestandteile',`<div class="scroll"><table><tr><th>Teil</th><th>Aufgabe</th><th>T</th><th>P</th></tr>${ZB.map(z=>`<tr><td><b>${z[1]}</b></td><td>${z[2]}</td><td>${z[3]?'<span class="yes">✓</span>':'–'}</td><td>${z[4]?'<span class="yes">✓</span>':'–'}</td></tr>`).join('')}</table></div><p class="small">T = Tierzelle, P = Pflanzenzelle</p>`)}
+ ${c('Von der Zelle zum Organismus',`<div class="steps">${ORD.ebene.map((s,i)=>`<span>${s}</span>${i<4?'<i>→</i>':''}`).join('')}</div>`)}
+ </div></div>`);
+ window.scrollTo(0,0);
+}
+
+/* ---------- Start ---------- */
+const boot=d=>{if(d&&typeof d.xp==='number')S=Object.assign(fresh(),d);updateTop();vHome()};
+try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}
+if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
