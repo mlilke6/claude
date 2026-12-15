@@ -3,6 +3,19 @@
 Jede App ist eine einzige Datei `index.html` – im Handy-Browser öffnen, fertig.
 Der Fortschritt wird im Browser (localStorage) gespeichert.
 
+**Startseite:** `index.html` im Hauptordner verlinkt alle Apps.
+
+## Übersicht
+
+| App | Fach | Klasse | Ordner |
+|---|---|---|---|
+| Zelltrainer | Biologie | 7 | [`zelltrainer/`](zelltrainer/index.html) |
+| Stromtrainer | Physik | 9 | [`stromtrainer/`](stromtrainer/index.html) |
+| Säuretrainer | Chemie | 9 | [`saeuretrainer/`](saeuretrainer/index.html) |
+
+**Neue App hinzufügen:** eigenen Ordner `<name>/index.html` anlegen, dann hier in der Tabelle
+und auf der Startseite `index.html` eintragen.
+
 ## Stromtrainer Physik 9 – `stromtrainer/index.html`
 
 Lern- und Übungsapp zur Elektrizitätslehre.

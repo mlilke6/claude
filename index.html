@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lern-Apps Realschule</title>
+<meta name="theme-color" content="#1b2433">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#121822;--mut:#566273;--card:#f1f4f8;--line:#d9e0ea;--band:#1b2433;--yel:#ffd23f;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1420;--ink:#eaf0f7;--mut:#9aa8bb;--card:#172233;--line:#2a3a52;--band:#0b111b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--band);color:#fff;padding:36px max(20px,env(safe-area-inset-left)) 28px}
+header .in,main{max-width:760px;margin:0 auto}
+h1{font-size:clamp(30px,7vw,44px);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0}
+header p{margin:10px 0 0;color:#c9d3e1}
+main{padding:20px}
+h2{font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:26px 0 10px}
+.grid{display:grid;gap:12px}
+a.app{display:flex;gap:16px;align-items:center;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:14px;padding:16px 18px;transition:transform .12s}
+a.app:hover,a.app:focus-visible{transform:translateY(-2px)}
+.ico{font-size:34px;line-height:1}
+.app b{display:block;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.app span{color:var(--mut);font-size:15px}
+footer{max-width:760px;margin:30px auto;padding:0 20px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>Lern-Apps Realschule</h1>
+<p>Üben, Quiz und Probetest für Baden-Württemberg (Bildungsplan 2016). Antippen und loslegen.</p>
+</div></header>
+<main>
+<h2>Klasse 7</h2>
+<div class="grid">
+<a class="app" style="--c:#1d5fae" href="zelltrainer/"><div class="ico">🔬</div><div><b>Zelltrainer Bio 7</b><span>Mikroskop, Präparate, Tier- und Pflanzenzelle</span></div></a>
+</div>
+<h2>Klasse 9</h2>
+<div class="grid">
+<a class="app" style="--c:#e0a100" href="stromtrainer/"><div class="ico">⚡</div><div><b>Stromtrainer Physik 9</b><span>Stromkreis, Ohmsches Gesetz, Schaltungen, Leistung</span></div></a>
+<a class="app" style="--c:#c92532" href="saeuretrainer/"><div class="ico">🧪</div><div><b>Säuretrainer Chemie 9</b><span>Säuren, Indikatoren, pH-Wert, saurer Regen</span></div></a>
+</div>
+</main>
+<footer>Dein Fortschritt wird nur auf diesem Gerät gespeichert.</footer>
+</body>
+</html>
