@@ -22,10 +22,12 @@ Mit interaktivem Becherglas (Säure/Lauge zutropfen, Indikatorfarbe ändert sich
 
 Lern- und Übungsapp zu Mikroskop und Zelle (Bildungsplan 2016, Biologie Klasse 7).
 Themen: Das Mikroskop (Bestandteile & Aufgaben), Richtig mikroskopieren (Arbeitsschritte, Gesamtvergrößerung),
-Präparate herstellen (Frischpräparat, Färben, Zeichnen), Tierzelle, Pflanzenzelle, Aufgaben der Zellbestandteile,
-Tier- und Pflanzenzelle vergleichen, Vom Einzeller zum Organismus (falls behandelt).
+Präparate herstellen (Frischpräparat, Färben), Wissenschaftliche Zeichnung, Tierzelle, Pflanzenzelle,
+Aufgaben der Zellbestandteile, Tier- und Pflanzenzelle vergleichen (inkl. Begründung der Unterschiede),
+Fotosynthese (mit Wasserpest-Versuch und Stärkenachweis), Vom Einzeller zum Organismus (falls behandelt).
 Mit virtuellem Mikroskop (Objektiv wechseln, mit dem Feintrieb scharf stellen, Präparate Zwiebelhaut,
-Mundschleimhaut, Wasserpest), Antipp-Aufgaben in Mikroskop- und Zellzeichnungen und Reihenfolge-Aufgaben.
+Mundschleimhaut, Wasserpest), Antipp- und Beschriftungsaufgaben in Mikroskop- und Zellzeichnungen, Fehler-finden in
+mikroskopischen Zeichnungen und Reihenfolge-Aufgaben.
 
 ## Modi (alle Apps)
 
